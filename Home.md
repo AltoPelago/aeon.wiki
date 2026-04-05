@@ -244,7 +244,7 @@ If you are new to AEON, the most useful next topics are:
 4. comments and annotations
 5. canonical form
 
-For the authoritative v1 rules, see the spec set:
+For the authoritative v1 rules, see the spec set at [aeonite-org/aeonite-specs](https://github.com/aeonite-org/:
 
 - `AEON-spec-v1.md`
 - `structure-syntax-v1.md`
