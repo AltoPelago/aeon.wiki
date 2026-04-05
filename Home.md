@@ -179,7 +179,7 @@ References are deterministic and fail closed when invalid. Forward references, m
 AEON also supports tagged node values:
 
 ```aeon
-content:node = <article(
+content:node = <article@{class="intro"} (
   <h1("Hello")>,
   <p("World")>
 )>
