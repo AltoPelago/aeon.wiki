@@ -1,0 +1,102 @@
+# Conformance and CTS
+
+AEON implementations are validated against a shared **Conformance Test Suite (CTS)** that lives in a dedicated repository.
+
+## Conformance Target
+
+An implementation claiming AEON v1 core conformance must satisfy:
+
+- language requirements in `AEON-spec-v1.md`
+- the compliance specification in `aeon-core-compliance-v1.md`
+- all required CTS suites for the claimed surface
+
+## CTS Suites
+
+The CTS is organised into lanes, each testing a specific layer:
+
+| Suite | What it tests | File |
+|---|---|---|
+| **Core** | Parsing, canonical paths, reference legality, modes | `core-cts.v1.json` |
+| **AES** | Assignment Event Stream output | `aes-cts.v1.json` |
+| **Canonical** | Canonical form rendering | `canonical-cts.v1.json` |
+| **Annotations** | Annotation stream behaviour | `annotation-stream-cts.v1.json` |
+| **AEOS** | Schema validation | `aeos-validator-cts.v1.json` |
+
+Not all suites are required for all implementations. Canonical and annotation suites apply only when those features are claimed.
+
+## Current Implementation Status
+
+All three implementations (v0.9.0) are CTS-green:
+
+| Suite | TypeScript | Rust | Python |
+|---|---|---|---|
+| Core | ✅ | ✅ | ✅ |
+| AES | ✅ | ✅ | ✅ |
+| Canonical | ✅ | ✅ | — |
+| Annotations | ✅ | ✅ | ✅ |
+| AEOS | ✅ | ✅ | ✅ |
+
+## Running CTS
+
+### TypeScript
+
+```bash
+cd implementations/typescript
+pnpm install && pnpm build
+pnpm test:cts:all
+```
+
+Individual suites:
+
+```bash
+pnpm test:cts:core
+pnpm test:cts:aes
+pnpm test:cts:annotations
+```
+
+### Rust
+
+```bash
+cd implementations/rust
+cargo test
+```
+
+### Python
+
+```bash
+cd implementations/python
+
+# Core CTS
+node ../../scripts/cts-source-lane-runner.mjs \
+  --sut ./bin/aeon-python \
+  --cts ../../cts/core/v1/core-cts.v1.json \
+  --lane core
+
+# AES CTS
+node ../../scripts/cts-source-lane-runner.mjs \
+  --sut ./bin/aeon-python \
+  --cts ../../cts/aes/v1/aes-cts.v1.json \
+  --lane aes
+```
+
+## CTS Protocol
+
+CTS runners communicate with implementations through a standard JSON protocol. Each implementation exposes a CLI adapter that:
+
+1. Accepts AEON input
+2. Runs the requested operation (parse, format, validate)
+3. Emits structured JSON output
+
+This means the same test suite validates all three languages against identical expectations.
+
+## Authority Surfaces
+
+- **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
+- **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
+
+The specs define the rules. The CTS proves compliance. Implementations are the third leg.
+
+## Next Steps
+
+- [Processing Model](./Processing-Model) — the pipeline each implementation must follow
+- [Spec Reference](./Spec-Reference) — index of all specification documents
