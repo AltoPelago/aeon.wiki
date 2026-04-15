@@ -2,7 +2,7 @@
 
 AEOS is AEON's schema validation layer. It validates the **form** of an Assignment Event Stream (AES) — checking that bindings exist, have the right literal types, and satisfy structural constraints.
 
-AEOS does not interpret meaning, coerce values, or resolve references. It answers one question: *does this document match the expected shape?*
+AEOS does not interpret meaning, coerce values, or materialize documents. By default it does not resolve references. With explicit schema opt-in, it may follow a bounded reference chain structurally to validate the terminal literal form. It answers one question: *does this document match the expected shape?*
 
 ## Basic Usage
 
@@ -22,6 +22,38 @@ const result = validate(compiled.events, schema);
 console.log(result.ok);      // true
 console.log(result.errors);   // []
 ```
+
+## AEOS Schema Documents
+
+The canonical authoring format for AEOS schemas is an AEON document with the `.aeos` extension.
+
+Its required root form is:
+
+```aeon
+aeos:schema = {
+  id = "com.example.person"
+  version = "1"
+  rules = { ... }
+}
+```
+
+In AEON terms:
+- `aeos` is the key
+- `schema` is the datatype/type annotation on that binding
+- the canonical path of the schema document root is `$.aeos`
+
+Internally, loaders should handle a `.aeos` file like this:
+
+1. Parse the file as AEON.
+2. Materialize the object at `$.aeos`.
+3. Confirm the binding is typed `schema`.
+4. Validate the schema-document contract.
+5. Project it into the in-memory `SchemaV1` object.
+6. Run AEOS validation against that projected schema.
+
+So the distinction is:
+- `.aeos` is the human-facing authoring format
+- `SchemaV1` is the runtime validator format
 
 ## Schema Shape
 
@@ -71,6 +103,18 @@ Valid `type` values: `StringLiteral`, `IntegerLiteral`, `FloatLiteral`, `NumberL
 |---|---|---|
 | `reference` | `'allow' \| 'forbid' \| 'require'` | Reference policy for this path |
 | `reference_kind` | `'clone' \| 'pointer' \| 'either'` | Required reference kind (only when `reference: 'require'`) |
+| `reference_target_path` | `string` | Preferred `.aeos` path selector for allowed target domains |
+| `reference_target_pattern` | `string` | Regex against the canonical declared reference target path |
+| `resolve_reference_form` | `boolean` | Opt in to bounded terminal-literal validation through a reference chain |
+
+Reference notes:
+- `reference_target_path` is the preferred authoring surface in `.aeos` documents.
+- `reference_target_pattern` checks the canonical target path string only. It does not resolve the value.
+- A loader may project `reference_target_path` into an equivalent internal target-matching pattern before validation.
+- `resolve_reference_form` keeps `reference` and `reference_kind` checks on the original reference event, then applies literal-form checks to the resolved terminal literal.
+- Missing targets, forward references, self-references, and cyclic chains remain Core-owned and do not become new AEOS schema errors just because `resolve_reference_form` is enabled.
+- `reference_target_pattern` and `resolve_reference_form` are invalid with `reference: 'forbid'`.
+- `resolve_reference_form` is also invalid if the rule still expects a reference type such as `CloneReference` or `PointerReference`.
 
 ### Numeric Form
 
@@ -145,11 +189,41 @@ These let downstream consumers skip redundant checks.
 | `reference_forbidden` | Type | Reference found where forbidden |
 | `reference_required` | Type | Literal found where reference required |
 | `reference_kind_mismatch` | Type | Clone/pointer mismatch |
+| `reference_target_mismatch` | Type | Declared reference target path falls outside the allowed domain |
+| `invalid_reference_constraint` | Type | Invalid or contradictory reference-related schema constraint |
 | `numeric_form_violation` | Numeric | Sign, digit count, or range violation |
 | `string_length_violation` | String | Length outside min/max bounds |
 | `pattern_mismatch` | String | Value doesn't match regex |
 | `datatype_allowlist_reject` | Datatype | Datatype annotation not in allowlist |
 | `unexpected_binding` | Policy | Closed-world schema rejects unrecognised path |
+
+## Reference Example
+
+Constraining both where a reference may point and what literal it ultimately represents:
+
+```aeon
+aeos:schema = {
+  id = "com.example.people"
+  version = "1"
+
+  rules = {
+    $.people[*].postcode = {
+      reference = require
+      reference_kind = clone
+      reference_target_path = "$.postcodes[*]"
+      type = IntegerLiteral
+      min_value = "1000"
+      max_value = "9999"
+      resolve_reference_form = true
+    }
+  }
+}
+```
+
+In that combination:
+- `reference_kind` checks that the path still holds a clone reference
+- `reference_target_path` constrains the declared target to `$.postcodes[...]`
+- `resolve_reference_form` lets numeric constraints validate the terminal literal reached by that chain
 
 ## Practical Example
 
@@ -196,7 +270,7 @@ AEOS validates in a strict phase order. Later phases run only if earlier ones pa
 1. Schema shape validation (rules have paths, no unknown keys)
 2. Presence checks (`required` constraints)
 3. Type and container-kind checks
-4. Reference form checks
+4. Reference form and target checks
 5. Numeric form checks
 6. String form and pattern checks
 7. Datatype and world-policy enforcement
@@ -209,11 +283,15 @@ This means a `type_mismatch` will prevent numeric or string checks from running 
 AEOS has strict authority boundaries. It must NOT:
 
 - **Coerce values** — `"42"` stays a string, never becomes a number
-- **Resolve references** — clone and pointer references stay symbolic
+- **Resolve or materialize references by default** — clone and pointer references stay symbolic unless `resolve_reference_form: true` is explicitly enabled for bounded terminal-form validation
+- **Take over Core legality** — missing targets, forward references, self-references, and cycles remain Core-owned
 - **Inject defaults** — missing optional paths stay missing
 - **Compare numeric magnitudes** unless `min_value`/`max_value` are explicitly declared
 - **Interpret meaning** — AEOS validates representations, not domain semantics
 - **Mutate AES** — the assignment stream is immutable
+
+One narrow opt-in exists:
+- with `resolve_reference_form: true`, AEOS may follow a bounded reference chain structurally so it can validate the terminal literal form against the referencing path. That does not rewrite AES or materialize the document.
 
 These are left to the [Tonic layer](./Processing-Model) which has the authority to interpret meaning.
 
