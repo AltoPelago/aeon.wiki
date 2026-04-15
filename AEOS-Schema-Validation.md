@@ -55,6 +55,34 @@ So the distinction is:
 - `.aeos` is the human-facing authoring format
 - `SchemaV1` is the runtime validator format
 
+## Declared Schema Contexts
+
+An AEON document may also declare intended schema ids in `aeon:header`.
+
+Recommended shape:
+
+```aeon
+aeon:header = {
+  version = "1"
+  profile = "aeon.gp.profile.v1"
+  schema = "altopelago.main_schema.v1"
+  schemas = {
+    authoring = "altopelago.authoring_schema.v1"
+    validation = "altopelago.validation_schema.v1"
+    vendor_acme = "acme.vendor_schema.v1"
+  }
+}
+```
+
+Interpretation:
+- `schema` is the primary schema id declared by the document producer
+- `schemas` is an optional map of additional named schema associations
+- these header fields are declarative metadata; they do not tell consumers how the document must be processed
+- a consumer may apply `schema`, may choose a named association such as `schemas.authoring` or `schemas.validation`, may ignore the declaration, or may enforce a local schema instead
+- if a consumer does choose among declared schema ids, `schema` is the default fallback
+
+Use `_` in context keys rather than `.` unless the key is quoted explicitly.
+
 ## Schema Shape
 
 A schema has rules and optional top-level policies:
@@ -208,10 +236,10 @@ aeos:schema = {
 
   rules = {
     $.people[*].postcode = {
-      reference = require
-      reference_kind = clone
+      reference = "require"
+      reference_kind = "clone"
       reference_target_path = "$.postcodes[*]"
-      type = IntegerLiteral
+      type = "IntegerLiteral"
       min_value = "1000"
       max_value = "9999"
       resolve_reference_form = true
