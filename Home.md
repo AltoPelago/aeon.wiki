@@ -35,18 +35,19 @@ app:object = {
 6. [Addressing & References](./Addressing-and-References) — Canonical paths, clone vs pointer references, legality rules
 7. [Comments & Annotations](./Comments-and-Annotations) — Plain comments, structured channels, attachment behaviour
 8. [Canonical Form](./Canonical-Form) — Deterministic rendering for hashing, signing, and diffing
-9. [Contracts & Profiles](./Contracts-and-Profiles) — Contract identifiers, profile declarations, trusted registries
-10. [Security Conventions](./Security-Conventions) — Integrity, signatures, encryption: the GP security envelope
+9. [AEOS Schema Validation](./AEOS-Schema-Validation) — Writing schemas, constraints, result envelopes, diagnostic codes
+10. [Contracts & Profiles](./Contracts-and-Profiles) — Contract identifiers, profile declarations, trusted registries
+11. [Security Conventions](./Security-Conventions) — Integrity, signatures, encryption: the GP security envelope
 
 ## Implementer — Build AEON Tools
 
-11. [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → Tonic pipeline
-12. [Processing Model](./Processing-Model) — What each phase emits, consumes, and guarantees
-13. [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behaviour
-14. [Meaning & Parser Decisions](./Meaning-and-Parser-Decisions) — Why parser decisions must be visible; consumer-brings-the-contract
-15. [Configuration Carcinisation](./Configuration-Carcinisation) — Why configs evolve into hidden languages, and how AEON contains it
-16. [Conformance & CTS](./Conformance-and-CTS) — Validating an implementation against the conformance test suites
-17. [Spec Reference](./Spec-Reference) — Index of all normative specification documents
+12. [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → Tonic pipeline
+13. [Processing Model](./Processing-Model) — What each phase emits, consumes, and guarantees
+14. [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behaviour
+15. [Meaning & Parser Decisions](./Meaning-and-Parser-Decisions) — Why parser decisions must be visible; consumer-brings-the-contract
+16. [Configuration Carcinisation](./Configuration-Carcinisation) — Why configs evolve into hidden languages, and how AEON contains it
+17. [Conformance & CTS](./Conformance-and-CTS) — Validating an implementation against the conformance test suites
+18. [Spec Reference](./Spec-Reference) — Index of all normative specification documents
 
 ---
 
