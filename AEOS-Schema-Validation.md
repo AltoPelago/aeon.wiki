@@ -206,6 +206,48 @@ When validation passes, the envelope carries positive proofs:
 
 These let downstream consumers skip redundant checks.
 
+## Tooling Provenance
+
+The core AEOS validator envelope stays focused on validation state:
+- `ok`
+- `errors`
+- `warnings`
+- `guarantees`
+
+Consumer tools may wrap that envelope with extra provenance metadata. The important distinction is:
+- **declared contracts** come from the document header
+- **applied contracts** come from the consumer’s actual runtime choice
+
+Typical CLI/tooling shape:
+
+```json
+{
+  "meta": {
+    "errors": [],
+    "warnings": [],
+    "contracts": {
+      "declared": {
+        "profile": "aeon.gp.profile.v1",
+        "schema": "altopelago.main_schema.v1",
+        "schemas": {
+          "authoring": "altopelago.authoring_schema.v1",
+          "validation": "altopelago.validation_schema.v1"
+        }
+      },
+      "applied": {
+        "profile": "altopelago.core.v1",
+        "schema": "altopelago.main_schema.v1"
+      }
+    }
+  }
+}
+```
+
+Practical interpretation:
+- `inspect` may show only `contracts.declared`
+- `bind` may show both `contracts.declared` and `contracts.applied`
+- a mismatch between them is consumer provenance, not an AEOS schema error by itself
+
 ## Diagnostic Codes
 
 | Code | Phase | Meaning |
