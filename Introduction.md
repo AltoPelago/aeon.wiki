@@ -109,6 +109,14 @@ Not:
 key:type@{meta = "x"} = value
 ```
 
+Lists, tuples, and node children can also carry anonymous local heads:
+
+```aeon
+values:list = [:number = 3, @{unit:string = "cm"}:number = 4]
+```
+
+These heads annotate the immediate anonymous child. They are not root bindings and they are not object members.
+
 ## Values
 
 AEON supports a small reusable set of value families.
@@ -143,7 +151,8 @@ settings:object = {
 }
 
 items:list = ["a", "b", "c"]
-point:tuple = (1, 2)
+measurements:list = [@{unit:string = "cm"}:number = 3]
+point:tuple = (:number = 1, :number = 2)
 ```
 
 Separator literals:
@@ -185,6 +194,8 @@ content:node = <article(
 ```
 
 Nodes are useful when document structure needs tagged child-bearing values rather than only plain object/list containers.
+
+Node children use the same indexed child model as lists and tuples, so a schema or reference can target paths such as `$.content[0]`.
 
 ## Modes
 
@@ -232,6 +243,7 @@ This document shows:
 - an object value
 - typed child bindings
 - multiple literal families
+- the current AEON v1 typed-mode style
 
 ## Where To Go Next
 

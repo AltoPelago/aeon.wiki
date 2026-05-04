@@ -15,48 +15,84 @@ app:object = {
 
 ### Design principles
 
-- **Explicit datatypes** — every value declares what it is
+- **Explicit datatypes** — typed modes make datatype claims visible
 - **No implicit coercion** — the parser never guesses
 - **Deterministic parsing** — same input, same output, always
 - **Layered processing** — structure, validation, and meaning are separate concerns
 
 ---
 
-## Beginner — Learn AEON
+## Start Here
+
+New to AEON? Read these in order:
 
 1. [Introduction](./Introduction) — Learn AEON in 5 minutes: syntax, types, values, references, modes
-2. [Structure & Syntax](./Structure-Syntax) — Bindings, separators, objects, lists, tuples, layout rules
-3. [Value Types](./Value-Types) — All scalar, container, and reference type families
+2. [Structure & Syntax](./Structure-Syntax) — Bindings, attributes, anonymous child heads, separators, layout rules
+3. [Value Types](./Value-Types) — Scalar, container, trimtick, null, reference, and node families
 4. [Quick Start](./Quick-Start) — Install a library, parse your first `.aeon` file (TypeScript, Rust, Python)
 5. [Examples](./Examples) — Real-world AEON documents: config files, signed envelopes, data interchange
 
-## Advanced — Use AEON Well
+## Common Reader Paths
 
-6. [Addressing & References](./Addressing-and-References) — Canonical paths, clone vs pointer references, legality rules
-7. [Comments & Annotations](./Comments-and-Annotations) — Plain comments, structured channels, attachment behaviour
-8. [Canonical Form](./Canonical-Form) — Deterministic rendering for hashing, signing, and diffing
-9. [AEOS Schema Validation](./AEOS-Schema-Validation) — Writing schemas, constraints, result envelopes, diagnostic codes
-10. [Contracts & Profiles](./Contracts-and-Profiles) — Contract identifiers, profile declarations, trusted registries
-11. [Security Conventions](./Security-Conventions) — Integrity, signatures, encryption: the GP security envelope
+**I want to write AEON documents**
 
-## Implementer — Build AEON Tools
+- [Introduction](./Introduction)
+- [Structure & Syntax](./Structure-Syntax)
+- [Value Types](./Value-Types)
+- [Examples](./Examples)
 
-12. [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → Tonic pipeline
-13. [Processing Model](./Processing-Model) — What each phase emits, consumes, and guarantees
-14. [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behaviour
-15. [Meaning & Parser Decisions](./Meaning-and-Parser-Decisions) — Why parser decisions must be visible; consumer-brings-the-contract
-16. [Configuration Carcinisation](./Configuration-Carcinisation) — Why configs evolve into hidden languages, and how AEON contains it
-17. [Conformance & CTS](./Conformance-and-CTS) — Validating an implementation against the conformance test suites
-18. [Spec Reference](./Spec-Reference) — Index of all normative specification documents
+**I want to validate documents**
+
+- [AEOS Schema Validation](./AEOS-Schema-Validation)
+- [Contracts & Profiles](./Contracts-and-Profiles)
+- [Conformance & CTS](./Conformance-and-CTS)
+
+**I want deterministic output, hashes, or signatures**
+
+- [Canonical Form](./Canonical-Form)
+- [Security Conventions](./Security-Conventions)
+- [Security Model](./Security-Model)
+
+**I want to implement AEON tooling**
+
+- [Processing Model](./Processing-Model)
+- [System Architecture](./System-Not-Format)
+- [Spec Reference](./Spec-Reference)
+
+## Language Guide
+
+- [Addressing & References](./Addressing-and-References) — Canonical paths, clone vs pointer references, legality rules
+- [Comments & Annotations](./Comments-and-Annotations) — Plain comments, structured channels, attachment behaviour
+- [Canonical Form](./Canonical-Form) — Deterministic rendering for hashing, signing, and diffing
+
+## Validation, Trust, and Conformance
+
+- [AEOS Schema Validation](./AEOS-Schema-Validation) — Writing schemas, constraints, result envelopes, diagnostic codes
+- [Contracts & Profiles](./Contracts-and-Profiles) — Contract identifiers, profile declarations, trusted registries
+- [Security Conventions](./Security-Conventions) — Integrity, signatures, encryption: the GP security envelope
+- [Conformance & CTS](./Conformance-and-CTS) — Validating an implementation against the conformance test suites
+
+## Architecture and Design Notes
+
+- [Processing Model](./Processing-Model) — What each phase emits, consumes, and guarantees
+- [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behaviour
+- [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → Tonic pipeline
+- [Meaning & Parser Decisions](./Meaning-and-Parser-Decisions) — Why parser decisions must be visible; consumer-brings-the-contract
+- [Configuration Carcinisation](./Configuration-Carcinisation) — Why configs evolve into hidden languages, and how AEON contains it
+- [Spec Reference](./Spec-Reference) — Index of all normative specification documents
 
 ---
 
+## Current Baseline
+
+- **Language/spec line:** AEON v1
+- **CTS line:** v1
+- **Implementation/package line:** 0.9.0
+- **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
+
 ## Links
 
+- **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
 - **Implementations:** v0.9.0 in [TypeScript](https://github.com/aeonite-org/aeonite), [Rust](https://github.com/aeonite-org/aeonite), and [Python](https://github.com/aeonite-org/aeonite)
-- `structure-syntax-v1.md`
-- `value-types-v1.md`
-- `addressing-references-v1.md`
-- `comments-annotations-v1.md`

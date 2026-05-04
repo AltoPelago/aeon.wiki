@@ -22,40 +22,45 @@ greeting:string = "Hello, World from AEON!"
 npm install @aeon/sdk @aeos/core
 ```
 
-### Parse and validate
+### Parse
 
 ```js
 import fs from 'node:fs';
-import { readAeon } from '@aeon/sdk';
-import { validate } from '@aeos/core';
+import { readAeonChecked } from '@aeon/sdk';
 
 const source = fs.readFileSync('./hello.aeon', 'utf8');
 
-const { compile, finalized } = readAeon(source, {
+const { finalized, eventsByPath } = readAeonChecked(source, {
   finalize: { mode: 'strict' }
 });
 
-// Check for parse errors
-if (compile.errors.length > 0) {
-  console.error(compile.errors.map(e => `${e.code}: ${e.message}`).join('\n'));
-  process.exit(1);
-}
+console.log("Greeting:", finalized.document.greeting);
+console.log("Event:", eventsByPath.get('$.greeting'));
+```
 
-// Validate the assignment stream shape
+### Add AEOS validation when you need a schema boundary
+
+```js
+import fs from 'node:fs';
+import { readAeonChecked } from '@aeon/sdk';
+import { validate } from '@aeos/core';
+
+const source = fs.readFileSync('./hello.aeon', 'utf8');
+const loaded = readAeonChecked(source, { finalize: { mode: 'strict' } });
+
 const schema = {
   rules: [
     { path: '$.greeting', constraints: { required: true, type: 'StringLiteral' } }
   ]
 };
 
-const schemaResult = validate(compile.events, schema);
+const schemaResult = validate(loaded.compile.events, schema);
 if (!schemaResult.ok) {
   console.error('Schema validation failed:', schemaResult.errors);
   process.exit(1);
 }
 
-// Use the finalized document
-console.log("Greeting:", finalized.document.greeting);
+console.log("Greeting:", loaded.finalized.document.greeting);
 ```
 
 ### Or use the runtime shorthand

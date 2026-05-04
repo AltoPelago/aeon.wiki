@@ -92,6 +92,12 @@ key:type@{...} = value
 
 Attributes themselves contain bindings, so they use the same key/value style as the rest of AEON.
 
+An attribute block may appear only once in a binding, node, or anonymous child head. Put multiple metadata entries inside the one block:
+
+```aeon
+temperature@{unit:string = "celsius", source:string = "sensor"}:number = 21.5
+```
+
 ## Datatype Annotations
 
 Datatype annotations come after the key and attributes, and before `=`.
@@ -147,10 +153,22 @@ Lists use `[ ... ]` and preserve order:
 items:list = ["a", "b", "c"]
 ```
 
+List elements can also carry anonymous datatype and attribute heads:
+
+```aeon
+measurements:list = [@{unit:string = "cm"}:number = 3, :string = "unknown"]
+```
+
 Tuples use `( ... )` and also preserve order, but are a distinct structural kind:
 
 ```aeon
 point:tuple = (12, 42)
+```
+
+Tuple elements use the same anonymous child-head forms:
+
+```aeon
+point:tuple = (:number = 12, :number = 42)
 ```
 
 ## Nodes
@@ -165,6 +183,22 @@ content:node = <article(
 ```
 
 They are useful when you want named structural elements rather than only plain object/list containers.
+
+Node children may also be anonymously typed or attributed:
+
+```aeon
+content:node = <article(
+  @{role:string = "title"}:string = "Hello",
+  <p("World")>
+)>
+```
+
+Anonymous child heads are valid only inside lists, tuples, and node children. They are not root bindings or object members:
+
+```aeon
+:number = 3                  // invalid
+obj:object = { :number = 3 } // invalid
+```
 
 ## References
 

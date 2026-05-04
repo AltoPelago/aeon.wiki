@@ -9,6 +9,7 @@ Some are scalar literals, some are containers, and some describe structure or re
 Common scalar value families:
 
 - strings
+- trimticks and prose
 - numbers
 - nan
 - infinity
@@ -39,6 +40,27 @@ label:string = 'World'
 ```
 
 AEON also supports backtick-based multiline string forms, but most documents start with ordinary quoted strings.
+
+## Trimticks and Prose
+
+Trimticks are multiline string values introduced by a contiguous `>` through `>>>>` marker before a backtick string opener.
+
+```aeon
+note:trimtick = >`
+  This text keeps useful indentation
+  without making the indentation part of the value.
+`
+```
+
+`prose` is a reserved compatibility label for formatted trimtick text, such as Markdown. Core treats `prose` as the same literal family as `trimtick`; richer format semantics belong to profiles or application contracts.
+
+```aeon
+body:prose = >`
+  # Hello
+
+  A profile or application may interpret this as Markdown.
+`
+```
 
 ## Numbers
 
@@ -200,6 +222,12 @@ Lists preserve order and hold repeated values.
 items:list = ["a", "b", "c"]
 ```
 
+Individual anonymous elements may carry a local datatype or attribute head:
+
+```aeon
+values:list = [:number = 3, @{unit:string = "cm"}:number = 4]
+```
+
 ## Tuples
 
 Tuples also preserve order, but are a distinct value family from lists.
@@ -209,6 +237,12 @@ point:tuple = (12, 42)
 ```
 
 Tuples are useful when position matters more than key names.
+
+Tuple elements may also carry anonymous heads:
+
+```aeon
+point:tuple = (:number = 12, :number = 42)
+```
 
 ## Nodes
 
@@ -222,6 +256,15 @@ content:node = <article(
 ```
 
 They are especially useful when structure is more tree-like than object-like.
+
+Node children can carry anonymous heads too:
+
+```aeon
+content:node = <article(
+  @{role:string = "title"}:string = "Hello",
+  <p("World")>
+)>
+```
 
 ## References
 
@@ -250,6 +293,8 @@ name = "AEON"
 ```
 
 This lets AEON work both as a transport-friendly notation and as a strongly structured one.
+
+Typed modes require datatypes on non-header bindings. They do not require datatypes on anonymous list elements, tuple elements, or node children unless a profile or schema asks for that.
 
 ## Quick Example
 

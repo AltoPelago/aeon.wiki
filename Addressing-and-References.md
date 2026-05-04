@@ -21,6 +21,7 @@ These paths use:
 
 - member segments
 - index segments
+- attribute selectors when explicitly addressing attribute metadata
 
 That is the core identity model.
 
@@ -42,11 +43,13 @@ This is why quoted keys are so important in AEON: they preserve data identity wh
 
 ## Index Segments
 
-Lists and tuples use zero-based index paths.
+Lists, tuples, and node children use zero-based index paths.
 
 ```aeon
 $.items[0]
 $.items[1]
+$.page[0]
+$.page[0].title
 ```
 
 Indexes are part of canonical path identity and are not just a display detail.
@@ -68,6 +71,7 @@ That means:
 
 - data members and attributes are distinct
 - `user.name` and `user@name` are different things
+- attribute selectors can be followed by ordinary member, quoted member, or index traversal
 
 ## Reference Forms
 
@@ -99,6 +103,16 @@ c:number = ~>a
 "a.b":number = 2
 d:number = ~"a.b"
 e:number = ~["a.b"]
+```
+
+```aeon
+page:node = <page(
+  @{role:string = "title"}:string = "Hello",
+  { title:string = "Nested" }
+)>
+
+titleCopy:string = ~page[0]
+nestedTitle:string = ~page[1].title
 ```
 
 ```aeon
@@ -163,6 +177,7 @@ This example shows:
 
 - quoted-key disambiguation
 - attribute selectors
+- indexed child addressing
 - explicit references
 
 For the full grammar and legality rules, the authoritative source is the addressing and references reference in the spec set.

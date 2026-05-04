@@ -64,6 +64,26 @@ user@{role:string = "admin", level:number = 5}:object = {
 - `~>defaults.timeout` is a pointer reference (alias)
 - `@{...}` attaches metadata without mixing it into the data
 
+## Anonymous Child Metadata
+
+List elements, tuple elements, and node children can carry local datatype and attribute heads:
+
+```aeon
+measurements:list = [
+  @{unit:string = "cm", precision:number = 2}:number = 3
+  @{unit:string = "cm", precision:number = 2}:number = 4
+]
+
+point:tuple = (:number = 12, :number = 42)
+
+content:node = <article(
+  @{role:string = "title"}:string = "Hello",
+  <p("World")>
+)>
+```
+
+The payload shape stays simple, while AES and AEOS can still see the metadata attached to each indexed child.
+
 ## Typed Null Family
 
 AEON distinguishes between different kinds of absence:
@@ -108,6 +128,18 @@ app:object = {
 - `//@` — machine-readable annotations
 
 None of these change parsing, paths, or reference legality.
+
+## Prose Blocks
+
+Trimticks are useful for multiline text. The reserved `prose` label marks formatted prose while leaving rich interpretation to a profile or application:
+
+```aeon
+body:prose = >`
+  # Release Notes
+
+  This text can be carried as AEON data without escaping every line.
+`
+```
 
 ## Security Envelope
 

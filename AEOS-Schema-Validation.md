@@ -122,8 +122,69 @@ Each rule binds a canonical path to a set of constraints:
 | `type_is` | `'list' \| 'tuple'` | Container kind check |
 | `length_exact` | `number` | Exact container arity |
 | `datatype` | `string` | Datatype label must match |
+| `attributes` | object | Constraints for named attribute entries |
+| `closed_attributes` | `boolean` | Reject unknown attribute entries at this attribute-object level |
 
-Valid `type` values: `StringLiteral`, `IntegerLiteral`, `FloatLiteral`, `NumberLiteral`, `BooleanLiteral`, `NullLiteral`, `ObjectNode`, `ListNode`, `TupleLiteral`, `CloneReference`, `PointerReference`
+Common `type` values include `StringLiteral`, `IntegerLiteral`, `FloatLiteral`, `NumberLiteral`, `BooleanLiteral`, `SwitchLiteral`, `NullLiteral`, `NaNLiteral`, `InfinityLiteral`, `ObjectNode`, `ListNode`, `TupleLiteral`, `NodeLiteral`, `CloneReference`, and `PointerReference`.
+
+### Indexed Children
+
+AEOS validates AES paths. Core emits indexed child events for list elements, tuple elements, and node children, so schemas can target those paths directly:
+
+```ts
+const schema = {
+  rules: [
+    { path: '$.values[0]', constraints: { type: 'NumberLiteral' } },
+    { path: '$.pair[1]', constraints: { type: 'StringLiteral' } },
+    { path: '$.page[0]', constraints: { type: 'StringLiteral' } }
+  ]
+};
+```
+
+For example:
+
+```aeon
+page:node = <page(:string = "Hello")>
+```
+
+produces AES paths including `$.page` and `$.page[0]`.
+
+### Attribute Constraints
+
+AEOS can validate attribute payloads carried on AES events.
+
+```ts
+const schema = {
+  rules: [
+    {
+      path: '$.values[0]',
+      constraints: {
+        type: 'NumberLiteral',
+        attributes: {
+          unit: {
+            required: true,
+            type: 'StringLiteral',
+            datatype: 'string'
+          },
+          precision: {
+            type: 'NumberLiteral',
+            datatype: 'number'
+          }
+        },
+        closed_attributes: true
+      }
+    }
+  ]
+};
+```
+
+This validates source such as:
+
+```aeon
+values:list = [@{unit:string = "cm", precision:number = 2}:number = 3]
+```
+
+Attribute constraints recurse using the same core constraint vocabulary. `closed_attributes` is local to the current attribute object; it does not close the whole document.
 
 ### References
 
@@ -266,6 +327,7 @@ Practical interpretation:
 | `pattern_mismatch` | String | Value doesn't match regex |
 | `datatype_allowlist_reject` | Datatype | Datatype annotation not in allowlist |
 | `unexpected_binding` | Policy | Closed-world schema rejects unrecognised path |
+| `unexpected_attribute_entry` | Policy | `closed_attributes` rejects an unknown attribute key |
 
 ## Reference Example
 
@@ -341,10 +403,11 @@ AEOS validates in a strict phase order. Later phases run only if earlier ones pa
 2. Presence checks (`required` constraints)
 3. Type and container-kind checks
 4. Reference form and target checks
-5. Numeric form checks
-6. String form and pattern checks
-7. Datatype and world-policy enforcement
-8. Guarantees emission
+5. Attribute payload checks
+6. Numeric form checks
+7. String form and pattern checks
+8. Datatype and world-policy enforcement
+9. Guarantees emission
 
 This means a `type_mismatch` will prevent numeric or string checks from running on that path — you won't get cascading noise from downstream phases.
 
@@ -355,6 +418,7 @@ AEOS has strict authority boundaries. It must NOT:
 - **Coerce values** — `"42"` stays a string, never becomes a number
 - **Resolve or materialize references by default** — clone and pointer references stay symbolic unless `resolve_reference_form: true` is explicitly enabled for bounded terminal-form validation
 - **Take over Core legality** — missing targets, forward references, self-references, and cycles remain Core-owned
+- **Project attributes into ordinary data** — attribute entries remain metadata unless a finalizer or profile explicitly projects them
 - **Inject defaults** — missing optional paths stay missing
 - **Compare numeric magnitudes** unless `min_value`/`max_value` are explicitly declared
 - **Interpret meaning** — AEOS validates representations, not domain semantics
