@@ -14,7 +14,7 @@ aeon:header = {
 app:object = {
   name:string = "Hello World"
   version:number = 1
-  active:switch = on
+  active:toggle = on
   tags:list = ["demo", "wiki"]
 }
 ```

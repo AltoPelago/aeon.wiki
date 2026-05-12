@@ -42,7 +42,7 @@ The parser must decide what "0" means. Is it:
 * the string "0"?
 * the number 0?
 * false (some language coercion)?
-* a switch/boolean?
+* a toggle/boolean?
 
 Different parsers make different decisions. This is chaos at scale.
 
@@ -241,7 +241,7 @@ a:number = 0
 | Layer | AEON's Responsibility |
 |-------|----------------------|
 | **Representation** | Preserve exactly what was written |
-| **Literal Class** | Identify what kind of literal this is (string, number, switch, null family) |
+| **Literal Class** | Identify what kind of literal this is (string, number, toggle, null family) |
 | **Type** | Track the declared type (if provided) |
 | **Schema** | Validate against **consumer-provided** constraints |
 | **Explicit Context** | Carry metadata if the consumer provides it |
@@ -300,7 +300,7 @@ These remain separate. AEON never forces them into a shared interpretation space
 
 ```aeon
 country:string = "NO" 
-approve:switch = no 
+approve:toggle = no 
 ```
 
 The type is explicit and bound to the representation. YAML's implicit boolean conversion cannot happen. The parser is constrained by the schema.

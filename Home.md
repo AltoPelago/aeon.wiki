@@ -8,7 +8,7 @@ AEON is designed for documents that need more structure and meaning than plain J
 app:object = {
   name:string = "Hello World"
   version:number = 1
-  active:switch = on
+  active:toggle = on
   tags:list = ["demo", "wiki"]
 }
 ```

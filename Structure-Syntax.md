@@ -28,7 +28,7 @@ A document is a sequence of bindings.
 ```aeon
 name:string = "AEON"
 build:number = 1
-active:switch = on
+active:toggle = on
 ```
 
 At the top level, bindings are normally separated by newlines.
@@ -232,7 +232,7 @@ aeon:mode = "strict"
 app:object = {
   name:string = "Hello World"
   version:number = 1
-  active:switch = on
+  active:toggle = on
   tags:list = ["demo", "wiki"]
 }
 ```

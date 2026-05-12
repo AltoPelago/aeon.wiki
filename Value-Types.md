@@ -96,7 +96,7 @@ limit:infinity = Infinity
 floor:infinity = -Infinity
 ```
 
-## Booleans and Switches
+## Booleans and Toggles
 
 AEON distinguishes between booleans and switches.
 
@@ -107,11 +107,11 @@ enabled:boolean = true
 disabled:boolean = false
 ```
 
-Switches:
+Toggles:
 
 ```aeon
-feature:switch = on
-feature:switch = off
+feature:toggle = on
+feature:toggle = off
 ```
 
 This separation exists because `true/false` and `yes/no/on/off` often carry slightly different intent in real documents.
@@ -301,7 +301,7 @@ Typed modes require datatypes on non-header bindings. They do not require dataty
 ```aeon
 title:string = "Hello"
 count:number = 42
-active:switch = on
+active:toggle = on
 created:date = 2025-01-01
 bits:radix = %1011
 tags:list = ["demo", "wiki"]

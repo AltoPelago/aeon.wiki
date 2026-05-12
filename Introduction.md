@@ -42,7 +42,7 @@ An AEON document is made of bindings. Each binding assigns a value to a key.
 ```aeon
 name:string = "AEON"
 build:number = 1
-active:switch = on
+active:toggle = on
 ```
 
 This example shows three common ideas:
@@ -127,7 +127,7 @@ Scalars:
 title:string = "Hello"
 count:number = 42
 enabled:boolean = true
-feature:switch = on
+feature:toggle = on
 color:hex = #FF00AA
 bits:radix = %1011
 blob:encoding = $QmFzZTY0IQ==
@@ -232,7 +232,7 @@ aeon:mode = "strict"
 app:object = {
   name:string = "Hello World"
   version:number = 1
-  active:switch = on
+  active:toggle = on
   tags:list = ["demo", "wiki"]
 }
 ```
