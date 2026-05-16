@@ -32,6 +32,21 @@ New to AEON? Read these in order:
 4. [Quick Start](./Quick-Start) — Install a library, parse your first `.aeon` file (TypeScript, Rust, Python)
 5. [Examples](./Examples) — Real-world AEON documents: config files, signed envelopes, data interchange
 
+## npm Packages
+
+The TypeScript implementation is now published on npm under the `@altopelago`
+scope. For application integrations, start with the runtime package:
+
+```bash
+npm install @altopelago/aeon-runtime
+```
+
+Lower-level packages are available for focused parser, AES, AEOS, canonical,
+CLI, and WebAssembly use cases.
+
+Package changes are tracked in the implementation
+[changelog](https://github.com/AltoPelago/aeon/blob/main/CHANGELOG.md).
+
 ## Common Reader Paths
 
 **I want to write AEON documents**

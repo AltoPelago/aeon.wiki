@@ -7,8 +7,8 @@ AEOS does not interpret meaning, coerce values, or materialize documents. By def
 ## Basic Usage
 
 ```ts
-import { compile } from '@aeon/core';
-import { validate } from '@aeos/core';
+import { compile } from '@altopelago/aeon-core';
+import { validate } from '@altopelago/aeos-core';
 
 const compiled = compile('port:int32 = 8080');
 
@@ -362,8 +362,8 @@ In that combination:
 Validating an application config with port range constraints:
 
 ```ts
-import { compile } from '@aeon/core';
-import { validate } from '@aeos/core';
+import { compile } from '@altopelago/aeon-core';
+import { validate } from '@altopelago/aeos-core';
 
 const source = `
   app:object = {

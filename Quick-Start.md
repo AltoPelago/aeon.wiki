@@ -19,34 +19,37 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install @aeon/sdk @aeos/core
+npm install @altopelago/aeon-runtime @altopelago/aeon-core @altopelago/aeos-core
 ```
 
 ### Parse
 
 ```js
 import fs from 'node:fs';
-import { readAeonChecked } from '@aeon/sdk';
+import { runRuntime } from '@altopelago/aeon-runtime';
 
 const source = fs.readFileSync('./hello.aeon', 'utf8');
 
-const { finalized, eventsByPath } = readAeonChecked(source, {
-  finalize: { mode: 'strict' }
-});
+const result = runRuntime(source, { mode: 'strict', output: 'json' });
 
-console.log("Greeting:", finalized.document.greeting);
-console.log("Event:", eventsByPath.get('$.greeting'));
+console.log("Greeting:", result.document.greeting);
+console.log("Diagnostics:", result.meta.errors);
 ```
 
 ### Add AEOS validation when you need a schema boundary
 
 ```js
 import fs from 'node:fs';
-import { readAeonChecked } from '@aeon/sdk';
-import { validate } from '@aeos/core';
+import { compile } from '@altopelago/aeon-core';
+import { runRuntime } from '@altopelago/aeon-runtime';
+import { validate } from '@altopelago/aeos-core';
 
 const source = fs.readFileSync('./hello.aeon', 'utf8');
-const loaded = readAeonChecked(source, { finalize: { mode: 'strict' } });
+const compiled = compile(source);
+if (compiled.errors.length > 0) {
+  console.error('Compile failed:', compiled.errors);
+  process.exit(1);
+}
 
 const schema = {
   rules: [
@@ -54,19 +57,20 @@ const schema = {
   ]
 };
 
-const schemaResult = validate(loaded.compile.events, schema);
+const schemaResult = validate(compiled.events, schema);
 if (!schemaResult.ok) {
   console.error('Schema validation failed:', schemaResult.errors);
   process.exit(1);
 }
 
-console.log("Greeting:", loaded.finalized.document.greeting);
+const loaded = runRuntime(source, { mode: 'strict', output: 'json' });
+console.log("Greeting:", loaded.document.greeting);
 ```
 
 ### Or use the runtime shorthand
 
 ```ts
-import { runRuntime } from '@aeon/runtime';
+import { runRuntime } from '@altopelago/aeon-runtime';
 
 const result = runRuntime('greeting:string = "Hello"', { output: 'json' });
 console.log(result.document);
