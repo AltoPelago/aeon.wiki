@@ -296,7 +296,7 @@ Typical CLI/tooling shape:
         }
       },
       "applied": {
-        "profile": "altopelago.core.v1",
+        "profile": "core",
         "schema": "altopelago.main_schema.v1"
       }
     }
