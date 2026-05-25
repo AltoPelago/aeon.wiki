@@ -31,9 +31,19 @@ Its required root form is:
 
 ```aeon
 aeos:schema = {
-  id = "com.example.person"
-  version = "1"
-  rules = { ... }
+  id:string = "altopelago.schema.example.v0.9"
+  version:string = "1"
+  world:string = "open"
+  rules:list<object> = [
+    {
+      path:string = "$.person.name"
+      constraints:object = {
+        required:boolean = true
+        type:string = "StringLiteral"
+        datatype:string = "string"
+      }
+    }
+  ]
 }
 ```
 
@@ -54,6 +64,8 @@ Internally, loaders should handle a `.aeos` file like this:
 So the distinction is:
 - `.aeos` is the human-facing authoring format
 - `SchemaV1` is the runtime validator format
+- `aeos:schema` is parsed by AEON Core as a normal top-level binding with key `aeos` and custom datatype `schema`; the AEOS loader gives that binding its schema meaning
+- the current authoring shape uses a `rules:list<object>` where each rule has either `path` or `selector`, plus a `constraints` object
 
 ## Declared Schema Contexts
 
@@ -64,7 +76,7 @@ Recommended shape:
 ```aeon
 aeon:header = {
   version = "1"
-  profile = "aeon.gp.profile.v1"
+  profile = "core"
   schema = "altopelago.main_schema.v1"
   schemas = {
     authoring = "altopelago.authoring_schema.v1"
@@ -91,18 +103,25 @@ A schema has rules and optional top-level policies:
 {
   rules: [
     { path: '$.name', constraints: { required: true, type: 'StringLiteral' } },
+    { selector: '$.*.contact.name', constraints: { type: 'StringLiteral' } },
     { path: '$.port', constraints: { type: 'IntegerLiteral', min_value: '1', max_value: '65535' } }
   ],
   world: 'open',               // 'open' (default) or 'closed'
   reference_policy: 'allow',   // 'allow' (default) or 'forbid'
-  datatype_allowlist: ['string', 'int32', 'boolean']  // optional
+  attribute_policy: 'inherit_world', // 'inherit_world' (default) or 'forbid'
+  datatype_allowlist: ['string', 'int32', 'boolean'], // optional
+  datatype_rules: {
+    int32: { type: 'IntegerLiteral', min_value: '-2147483648', max_value: '2147483647' }
+  }
 }
 ```
 
-- **`rules`** — required. Array of path/constraint pairs.
+- **`rules`** — required. Array of rules. Each rule has exactly one of `path` or `selector`, plus `constraints`.
 - **`world`** — `'open'` validates only declared rules. `'closed'` rejects any binding not covered by a rule.
 - **`reference_policy`** — `'forbid'` rejects all references in the document.
+- **`attribute_policy`** — `'inherit_world'` validates attribute coverage using the document world policy. In an open world, attributes are allowed unless a rule says otherwise; in a closed world, attributes must be covered by schema rules. `'forbid'` rejects all attributes.
 - **`datatype_allowlist`** — restricts which datatype annotations are permitted.
+- **`datatype_rules`** — applies constraints to every event carrying a matching datatype label, including attribute entries.
 
 ## Constraints Reference
 
@@ -121,7 +140,16 @@ Each rule binds a canonical path to a set of constraints:
 | `type` | `string` | Required literal kind |
 | `type_is` | `'list' \| 'tuple'` | Container kind check |
 | `length_exact` | `number` | Exact container arity |
+| `min_children` | `number` | Minimum immediate child count |
+| `max_children` | `number` | Maximum immediate child count |
 | `datatype` | `string` | Datatype label must match |
+| `any_of` | `ConstraintsV1[]` | Alternative acceptable constraint cases for the same path or selector |
+| `nullable` | `boolean` | Allow `NullLiteral` as an alternative to the expected type |
+| `null_value` | `string` | Require one specific null reason |
+| `null_values` | `string[]` | Restrict accepted null reasons, such as `none`, `notSet`, `notApplicable`, `tombstone`, or custom reason strings |
+| `allow_nan` | `boolean` | Allow `NaNLiteral` where a numeric type is otherwise expected |
+| `allow_infinity` | `boolean` | Allow `InfinityLiteral` where a numeric type is otherwise expected |
+| `toggle_pair` | `'any' \| 'yes_no' \| 'on_off'` | Restrict toggle spelling family |
 | `attributes` | object | Constraints for named attribute entries |
 | `closed_attributes` | `boolean` | Reject unknown attribute entries at this attribute-object level |
 
@@ -148,6 +176,70 @@ page:node = <page(:string = "Hello")>
 ```
 
 produces AES paths including `$.page` and `$.page[0]`.
+
+Use `[*]` when one rule should apply to every indexed child:
+
+```ts
+const schema = {
+  rules: [
+    { path: '$.measurements', constraints: { type: 'ListNode', datatype: 'list<number>' } },
+    { path: '$.measurements[*]', constraints: { type: 'NumberLiteral', datatype: 'number' } }
+  ]
+};
+```
+
+The wildcard child rule validates matching children. A required wildcard rule means every matched child must satisfy the rule; it does not mean the literal path `$.measurements[*]` must exist as a separate binding.
+
+### Selectors
+
+Exact `path` rules target one canonical path. `selector` rules target matching paths by shape.
+
+```ts
+const schema = {
+  rules: [
+    { selector: '$.*.contact.name', constraints: { required: true, type: 'StringLiteral' } },
+    { selector: '$.**.id', constraints: { type: 'StringLiteral' } }
+  ]
+};
+```
+
+Selector segments:
+
+| Segment | Meaning |
+|---|---|
+| `*` | One member segment at this position |
+| `**` | Zero or more descendant segments |
+| `[*]` | One indexed child segment |
+
+Examples:
+
+- `$.*.contact.name` matches one member segment before `contact.name`, such as `$.primary.contact.name`.
+- `$.**.contact.name` matches `contact.name` at any descendant depth.
+- `$.*.**.contact.name` starts matching after one required member segment.
+
+A rule must use either `path` or `selector`, not both.
+
+### Alternative Cases
+
+Use `any_of` when one path may accept more than one value family:
+
+```ts
+const schema = {
+  rules: [
+    {
+      path: '$.contact.name',
+      constraints: {
+        any_of: [
+          { type: 'StringLiteral', min_length: 1 },
+          { type: 'NullLiteral', null_values: ['notApplicable'] }
+        ]
+      }
+    }
+  ]
+};
+```
+
+This is useful for document models where the same canonical path may legally carry one of several forms. Branches use the same constraint vocabulary as ordinary rules.
 
 ### Attribute Constraints
 
@@ -212,10 +304,13 @@ Reference notes:
 | `sign` | `'signed' \| 'unsigned'` | Sign constraint on numeric values |
 | `min_digits` | `number` | Minimum integer digit count (excludes sign) |
 | `max_digits` | `number` | Maximum integer digit count (excludes sign) |
+| `radix` | `number` | Required radix/base for `RadixLiteral` digit forms |
 | `min_value` | `string` | Minimum numeric value (exact comparison) |
 | `max_value` | `string` | Maximum numeric value (exact comparison) |
 
 Numeric constraints apply to `IntegerLiteral`, `FloatLiteral`, and `NumberLiteral` events. Values are compared exactly — no floating-point approximation.
+
+`allow_nan` and `allow_infinity` are explicit opt-ins for numeric edge literal families. They allow `NaN`/`-NaN` and `Infinity`/`-Infinity` to satisfy an otherwise numeric expectation, but only when the schema chooses to accept those forms.
 
 ### String Form
 
@@ -224,6 +319,29 @@ Numeric constraints apply to `IntegerLiteral`, `FloatLiteral`, and `NumberLitera
 | `min_length` | `number` | Minimum string length (UTF-16 code units) |
 | `max_length` | `number` | Maximum string length (UTF-16 code units) |
 | `pattern` | `string` | ECMAScript regex (full-string match; `^` and `$` added if absent) |
+
+The shipped AEOS validator applies `pattern` to `StringLiteral` values. Profiles or future validator surfaces may define pattern checks for other string-shaped literal families, but that behavior should be treated as profile-specific unless documented by the validator in use.
+
+### Null Values
+
+`nullable: true` allows a `NullLiteral` to satisfy another expected type. Use `null_values` to restrict which null reasons are acceptable:
+
+```ts
+const schema = {
+  rules: [
+    {
+      path: '$.middleName',
+      constraints: {
+        type: 'StringLiteral',
+        nullable: true,
+        null_values: ['notApplicable', 'notSet', 'awaiting manual review']
+      }
+    }
+  ]
+};
+```
+
+Reserved null reasons are represented without the leading `!`: `none`, `notSet`, `notApplicable`, and `tombstone`. Custom quoted null reasons are represented by their decoded string value.
 
 ## Result Envelope
 
@@ -288,7 +406,7 @@ Typical CLI/tooling shape:
     "warnings": [],
     "contracts": {
       "declared": {
-        "profile": "aeon.gp.profile.v1",
+        "profile": "core",
         "schema": "altopelago.main_schema.v1",
         "schemas": {
           "authoring": "altopelago.authoring_schema.v1",
@@ -317,11 +435,16 @@ Practical interpretation:
 | `type_mismatch` | Type | Literal kind doesn't match constraint |
 | `wrong_container_kind` | Type | Expected list but got tuple, or vice versa |
 | `tuple_arity_mismatch` | Type | Container size doesn't match `length_exact` |
+| `container_cardinality_mismatch` | Type | Container size outside `min_children`/`max_children` |
+| `null_value_mismatch` | Type | Null reason not accepted by `null_value`/`null_values` |
+| `toggle_pair_mismatch` | Type | Toggle spelling does not match `toggle_pair` |
 | `reference_forbidden` | Type | Reference found where forbidden |
 | `reference_required` | Type | Literal found where reference required |
 | `reference_kind_mismatch` | Type | Clone/pointer mismatch |
 | `reference_target_mismatch` | Type | Declared reference target path falls outside the allowed domain |
 | `invalid_reference_constraint` | Type | Invalid or contradictory reference-related schema constraint |
+| `invalid_schema_policy` | Schema | Invalid top-level schema policy value |
+| `unknown_constraint_key` | Schema | Unknown or malformed constraint key |
 | `numeric_form_violation` | Numeric | Sign, digit count, or range violation |
 | `string_length_violation` | String | Length outside min/max bounds |
 | `pattern_mismatch` | String | Value doesn't match regex |
@@ -335,21 +458,46 @@ Constraining both where a reference may point and what literal it ultimately rep
 
 ```aeon
 aeos:schema = {
-  id = "com.example.people"
-  version = "1"
+  id:string = "altopelago.schema.people.v0.9"
+  version:string = "1"
+  world:string = "open"
 
-  rules = {
-    $.people[*].postcode = {
-      reference = "require"
-      reference_kind = "clone"
-      reference_target_path = "$.postcodes[*]"
-      type = "IntegerLiteral"
-      min_value = "1000"
-      max_value = "9999"
-      resolve_reference_form = true
+  rules:list<object> = [
+    {
+      path:string = "$.people[*].postcode"
+      constraints:object = {
+        reference:string = "require"
+        reference_kind:string = "clone"
+        reference_target_path:string = "$.postcodes[*]"
+        type:string = "IntegerLiteral"
+        min_value:string = "1000"
+        max_value:string = "9999"
+        resolve_reference_form:boolean = true
+      }
     }
-  }
+  ]
 }
+```
+
+The same idea in runtime `SchemaV1` form:
+
+```ts
+const schema = {
+  rules: [
+    {
+      path: '$.people[*].postcode',
+      constraints: {
+        reference: 'require',
+        reference_kind: 'clone',
+        reference_target_path: '$.postcodes[*]',
+        type: 'IntegerLiteral',
+        min_value: '1000',
+        max_value: '9999',
+        resolve_reference_form: true
+      }
+    }
+  ]
+};
 ```
 
 In that combination:
@@ -401,13 +549,15 @@ AEOS validates in a strict phase order. Later phases run only if earlier ones pa
 
 1. Schema shape validation (rules have paths, no unknown keys)
 2. Presence checks (`required` constraints)
-3. Type and container-kind checks
-4. Reference form and target checks
-5. Attribute payload checks
-6. Numeric form checks
-7. String form and pattern checks
-8. Datatype and world-policy enforcement
-9. Guarantees emission
+3. Path, selector, and wildcard rule expansion
+4. `any_of` branch selection when alternatives are declared
+5. Type, container-kind, and container-cardinality checks
+6. Reference form and target checks
+7. Attribute payload checks
+8. Numeric form checks
+9. String form and pattern checks
+10. Datatype and world-policy enforcement
+11. Guarantees emission
 
 This means a `type_mismatch` will prevent numeric or string checks from running on that path — you won't get cascading noise from downstream phases.
 
