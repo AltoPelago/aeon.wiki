@@ -27,10 +27,11 @@ app:object = {
 New to AEON? Read these in order:
 
 1. [Introduction](./Introduction) — Learn AEON in 5 minutes: syntax, types, values, references, modes
-2. [Structure & Syntax](./Structure-Syntax) — Bindings, attributes, anonymous child heads, separators, layout rules
-3. [Value Types](./Value-Types) — Scalar, container, trimtick, null, reference, and node families
-4. [Quick Start](./Quick-Start) — Install a library, parse your first `.aeon` file (TypeScript, Rust, Python)
-5. [Examples](./Examples) — Real-world AEON documents: config files, signed envelopes, data interchange
+2. [Key Features](./Key-Features) — The high-level map of what AEON provides as a system
+3. [Structure & Syntax](./Structure-Syntax) — Bindings, attributes, anonymous child heads, separators, layout rules
+4. [Value Types](./Value-Types) — Scalar, container, trimtick, null, reference, and node families
+5. [Quick Start](./Quick-Start) — Install a library, parse your first `.aeon` file (TypeScript, Rust, Python)
+6. [Examples](./Examples) — Real-world AEON documents: config files, signed envelopes, data interchange
 
 ## npm Packages
 
@@ -79,6 +80,7 @@ Package changes are tracked in the implementation
 - [Addressing & References](./Addressing-and-References) — Canonical paths, clone vs pointer references, legality rules
 - [Comments & Annotations](./Comments-and-Annotations) — Plain comments, structured channels, attachment behaviour
 - [Canonical Form](./Canonical-Form) — Deterministic rendering for hashing, signing, and diffing
+- [Key Features](./Key-Features) — Determinism, typed transport, validation layers, annotations, canonical form, and security-oriented design
 
 ## Validation, Trust, and Conformance
 

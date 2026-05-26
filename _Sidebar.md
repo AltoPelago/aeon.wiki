@@ -4,6 +4,7 @@
 
 - [Home](./Home)
 - [Introduction](./Introduction)
+- [Key Features](./Key-Features)
 - [Quick Start](./Quick-Start)
 - [Examples](./Examples)
 

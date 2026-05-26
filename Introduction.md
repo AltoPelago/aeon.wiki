@@ -35,6 +35,8 @@ AEON focuses on:
 
 You can think of it as sitting somewhere between JSON and XML: it keeps structured data front and center, while borrowing some of the clearer separation of concerns that made HTML-style systems durable and easy to reason about.
 
+For the broader system view, see [Key Features](./Key-Features). That page explains how determinism, typed transport, canonical form, addressing, references, annotation streams, AEOS validation, and non-executable design fit together.
+
 ## The Basic Mental Model
 
 An AEON document is made of bindings. Each binding assigns a value to a key.
