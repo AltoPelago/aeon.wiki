@@ -78,6 +78,8 @@ Appendices provide detailed reference material for specific topics. They are inf
 
 ## Related Repositories
 
+- **Implementation Website:** [aeon.altopelago.com](https://aeon.altopelago.com)
+- **Specification Website:** [aeonite.org](https://aeonite.org)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** [aeonite-org/aeonite](https://github.com/aeonite-org/aeonite) (TypeScript, Rust, Python)
+- **Implementations:** [AltoPelago/aeon](https://github.com/AltoPelago/aeon) (TypeScript, Rust, Python)

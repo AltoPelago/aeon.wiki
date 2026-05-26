@@ -48,6 +48,17 @@ CLI, and WebAssembly use cases.
 Package changes are tracked in the implementation
 [changelog](https://github.com/AltoPelago/aeon/blob/main/CHANGELOG.md).
 
+## Authority and Implementation Surfaces
+
+- **Implementation website:** [aeon.altopelago.com](https://aeon.altopelago.com)
+- **Specification website:** [aeonite.org](https://aeonite.org)
+- **Implementation repository:** [AltoPelago/aeon](https://github.com/AltoPelago/aeon)
+- **Specification repository:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
+- **Conformance repository:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
+
+AltoPelago owns the maintained implementation surface. Aeonite publishes the
+specification and CTS surfaces this implementation follows.
+
 ## Common Reader Paths
 
 **I want to write AEON documents**
@@ -109,7 +120,9 @@ Package changes are tracked in the implementation
 
 ## Links
 
+- **Implementation Website:** [aeon.altopelago.com](https://aeon.altopelago.com)
+- **Specification Website:** [aeonite.org](https://aeonite.org)
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.9.0 in [TypeScript](https://github.com/aeonite-org/aeonite), [Rust](https://github.com/aeonite-org/aeonite), and [Python](https://github.com/aeonite-org/aeonite)
+- **Implementations:** v0.9.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
