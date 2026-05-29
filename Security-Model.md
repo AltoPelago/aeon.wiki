@@ -269,6 +269,9 @@ Safe default:
 
 More permissive modes require strict limits and cycle strategies.
 
+See [Operational Security Knobs](./Operational-Security-Knobs) for the current
+implementation-facing limits and CLI flags.
+
 ---
 
 ## 9. Pre-Materialization Validation
@@ -457,4 +460,3 @@ And practically:
 
 > **One layer, one truth.
 > Anything more is a security risk.**
-

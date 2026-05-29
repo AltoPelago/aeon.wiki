@@ -285,7 +285,7 @@ Attribute constraints recurse using the same core constraint vocabulary. `closed
 | `reference` | `'allow' \| 'forbid' \| 'require'` | Reference policy for this path |
 | `reference_kind` | `'clone' \| 'pointer' \| 'either'` | Required reference kind (only when `reference: 'require'`) |
 | `reference_target_path` | `string` | Preferred `.aeos` path selector for allowed target domains |
-| `reference_target_pattern` | `string` | Regex against the canonical declared reference target path |
+| `reference_target_pattern` | `string` | AEOS portable pattern against the canonical declared reference target path |
 | `resolve_reference_form` | `boolean` | Opt in to bounded terminal-literal validation through a reference chain |
 
 Reference notes:
@@ -318,9 +318,9 @@ Numeric constraints apply to `IntegerLiteral`, `FloatLiteral`, and `NumberLitera
 |---|---|---|
 | `min_length` | `number` | Minimum string length (UTF-16 code units) |
 | `max_length` | `number` | Maximum string length (UTF-16 code units) |
-| `pattern` | `string` | ECMAScript regex (full-string match; `^` and `$` added if absent) |
+| `pattern` | `string` | AEOS portable pattern (full-string match; `^` and `$` added if absent) |
 
-The shipped AEOS validator applies `pattern` to `StringLiteral` values. Profiles or future validator surfaces may define pattern checks for other string-shaped literal families, but that behavior should be treated as profile-specific unless documented by the validator in use.
+The shipped AEOS validator applies `pattern` to `StringLiteral` values. `pattern` and `reference_target_pattern` use the AEOS portable pattern profile rather than host-specific regular expressions. Profiles or future validator surfaces may define pattern checks for other string-shaped literal families, but that behavior should be treated as profile-specific unless documented by the validator in use.
 
 ### Null Values
 
@@ -447,7 +447,7 @@ Practical interpretation:
 | `unknown_constraint_key` | Schema | Unknown or malformed constraint key |
 | `numeric_form_violation` | Numeric | Sign, digit count, or range violation |
 | `string_length_violation` | String | Length outside min/max bounds |
-| `pattern_mismatch` | String | Value doesn't match regex |
+| `pattern_mismatch` | String | Value doesn't match pattern |
 | `datatype_allowlist_reject` | Datatype | Datatype annotation not in allowlist |
 | `unexpected_binding` | Policy | Closed-world schema rejects unrecognised path |
 | `unexpected_attribute_entry` | Policy | `closed_attributes` rejects an unknown attribute key |

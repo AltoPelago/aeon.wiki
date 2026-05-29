@@ -79,6 +79,7 @@ specification and CTS surfaces this implementation follows.
 - [Canonical Form](./Canonical-Form)
 - [Security Conventions](./Security-Conventions)
 - [Security Model](./Security-Model)
+- [Operational Security Knobs](./Operational-Security-Knobs)
 
 **I want to implement AEON tooling**
 
@@ -98,6 +99,7 @@ specification and CTS surfaces this implementation follows.
 - [AEOS Schema Validation](./AEOS-Schema-Validation) — Writing schemas, constraints, result envelopes, diagnostic codes
 - [Contracts & Profiles](./Contracts-and-Profiles) — Contract identifiers, profile declarations, trusted registries
 - [Security Conventions](./Security-Conventions) — Integrity, signatures, encryption: the GP security envelope
+- [Operational Security Knobs](./Operational-Security-Knobs) — Input limits, parser depth limits, pattern profile, references, and materialization budgets
 - [Conformance & CTS](./Conformance-and-CTS) — Validating an implementation against the conformance test suites
 
 ## Architecture and Design Notes
@@ -115,7 +117,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Implementation/package line:** 0.9.0
+- **Implementation/package line:** 0.9.1
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -125,4 +127,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.9.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** v0.9.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
