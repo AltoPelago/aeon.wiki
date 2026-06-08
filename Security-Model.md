@@ -109,7 +109,7 @@ meaning into validation.
 
 ---
 
-### Consumer-selected Tonic — Meaning authority
+### Consumer-selected Tonic or materializer — Meaning authority
 
 A trusted, consumer-selected Tonic or materializer is the layer allowed to
 interpret meaning.
@@ -267,19 +267,19 @@ policy, not by document self-assertion.
 
 The key enforcement: **AES is immutable**.
 
-A Tonic may interpret AES arbitrarily:
+A consumer-selected Tonic or materializer may interpret AES arbitrarily:
 
 ```
 AES: a:string = "0"
-Tonic interprets: a as number 0
+Tonic/materializer interprets: a as number 0
 Runtime: a = 0 (materialized)
 ```
 
-What a Tonic absolutely CANNOT do:
+What a Tonic or materializer absolutely CANNOT do:
 
 ```
 AES: a:string = "0"
-Tonic says to Core: "Rewrite this to a:number = 0"
+Tonic/materializer says to Core: "Rewrite this to a:number = 0"
 ❌ Forbidden. AES is append-only and immutable.
 ```
 
@@ -322,7 +322,7 @@ Input → Materialize → Consumer validates (too late)
 AEON pipeline:
 ```
 Input → AES (immutable) → AEOS validates form → 
-If valid, consumer-selected Tonic interprets → If invalid, reject before materialization
+If valid, consumer-selected Tonic/materializer interprets → If invalid, reject before materialization
 ```
 
 This means consumers can reject input at the validation layer without ever materializing it into runtime objects.

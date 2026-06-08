@@ -105,8 +105,8 @@ specification and CTS surfaces this implementation follows.
 ## Architecture and Design Notes
 
 - [Processing Model](./Processing-Model) — What each phase emits, consumes, and guarantees
-- [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behaviour
-- [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → Tonic pipeline
+- [Security Model](./Security-Model) — Zero-trust processing, AES as trust boundary, fail-closed behavior
+- [System Architecture](./System-Not-Format) — The AEON → AES → AEOS → consumer-selected Tonic/materializer pipeline
 - [Meaning & Parser Decisions](./Meaning-and-Parser-Decisions) — Why parser decisions must be visible; consumer-brings-the-contract
 - [Configuration Carcinisation](./Configuration-Carcinisation) — Why configs evolve into hidden languages, and how AEON contains it
 - [Spec Reference](./Spec-Reference) — Index of all normative specification documents
@@ -117,7 +117,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Implementation/package line:** 0.9.1
+- **Implementation/package line:** 0.9.5
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -127,4 +127,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.9.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** v0.9.5 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)

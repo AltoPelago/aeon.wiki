@@ -337,8 +337,8 @@ It is **explicitly deferred and optionally applied** by the consumer.
 
 This means:
 * A parser without the semantic language can still read the data
-* A consumer can reject input at validation time, before Tonic interpretation  
-* Multiple Tonics can interpret the same data differently, based on different profiles
+* A consumer can reject input at validation time, before consumer-selected interpretation
+* Multiple consumer-selected Tonics or materializers can interpret the same data differently, based on different profiles
 * Power isn't hidden in the format—it's explicit in the profile
 
 ---
@@ -347,11 +347,11 @@ This means:
 
 The practical benefit of layer separation:
 
-A consumer can reject input **before a Tonic interprets it**.
+A consumer can reject input **before a consumer-selected Tonic or materializer interprets it**.
 
 ```
 Input → AES (immutable) → Consumer validates against contract →
-If valid: Tonic interprets → If invalid: reject (no meaning created)
+If valid: consumer-selected Tonic/materializer interprets → If invalid: reject (no meaning created)
 ```
 
 Example:

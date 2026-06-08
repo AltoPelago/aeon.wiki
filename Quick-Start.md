@@ -143,12 +143,12 @@ print("Greeting:", loaded.require("$.greeting"))
 
 In all three languages, the same pipeline ran:
 
-1. **Lexing** — the AEON text was tokenised
+1. **Lexing** — the AEON text was tokenized
 2. **Parsing** — tokens became an Assignment Event Stream (AES)
 3. **Validation** — the stream was checked for structural correctness
-4. **Finalization** — the stream was materialised into a native data structure
+4. **Finalization** — the stream was materialized into a native data structure
 
-This is the AEON processing model in action. Each phase has a strict, limited role — the parser never guesses types, the validator never coerces values, and the finaliser only materialises what the earlier phases approved.
+This is the AEON processing model in action. Each phase has a strict, limited role — the parser never guesses types, the validator never coerces values, and the finalizer only materializes what the earlier phases approved.
 
 ## Next Steps
 

@@ -26,7 +26,9 @@ Not all suites are required for all implementations. Canonical and annotation su
 
 ## Current Implementation Status
 
-All three implementations (v0.9.0) are CTS-green:
+The maintained TypeScript, Rust, and Python implementations are intended to stay
+CTS-green for the surfaces they claim. Check implementation CI and release notes
+for the exact state of a given version.
 
 | Suite | TypeScript | Rust | Python |
 |---|---|---|---|

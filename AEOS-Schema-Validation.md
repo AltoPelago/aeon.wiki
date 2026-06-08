@@ -577,7 +577,7 @@ AEOS has strict authority boundaries. It must NOT:
 One narrow opt-in exists:
 - with `resolve_reference_form: true`, AEOS may follow a bounded reference chain structurally so it can validate the terminal literal form against the referencing path. That does not rewrite AES or materialize the document.
 
-These are left to the [Tonic layer](./Processing-Model) which has the authority to interpret meaning.
+These are left to a trusted, consumer-selected [Tonic or materializer](./Processing-Model), which has the authority to interpret meaning.
 
 ## Next Steps
 

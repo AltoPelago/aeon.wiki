@@ -131,6 +131,7 @@ Security conventions follow the same zero-trust principle as the rest of AEON:
 - The document **declares** its conventions — it doesn't prove them
 - The consumer **verifies** integrity, signatures, and encryption independently
 - Convention declarations in the header are routing hints for the consumer, not self-authenticating claims
+- Signatures establish integrity and provenance, not truth or authority
 
 See [Security Model](./Security-Model) for the full trust architecture.
 
