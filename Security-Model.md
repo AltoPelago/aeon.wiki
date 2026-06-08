@@ -26,22 +26,46 @@ No stage may assume guarantees that belong to another stage.
 
 ---
 
-## 2. Layered guarantee model
+## 2. Trust questions are separate
+
+AEON validity is only one trust question.
+
+A valid document is not automatically intact, authentic, authorized, or true.
+
+| Layer | Question | Established by |
+| --- | --- | --- |
+| Validity | Is this valid AEON under the selected processing policy? | Lexer, parser, Core, validators |
+| Integrity | Has the content changed since it was hashed or signed? | Hashes, signatures, integrity envelopes |
+| Authenticity | Who created or signed this document? | Identity systems, certificates, public keys, trust chains |
+| Authority | Is this source permitted to make this claim? | Consumer policy, governance, domain authority |
+| Truth | Does reality match the claim? | Evidence, observation, audit, corroboration |
+
+AEON can help preserve and check claims at the transport and validation layers.
+It cannot prove author intent, source authority, external-world state, or truth.
+
+Digital signatures are part of provenance and integrity. They can show who signed
+some bytes and whether those bytes changed after signing. They do not prove that
+the signer was honest, competent, authorized, or correct.
+
+---
+
+## 3. Layered guarantee model
 
 AEON is not a chain of trust.
 It is a chain of constrained guarantees.
 
 Each layer certifies exactly one dimension of correctness.
 
-### Lexer — Syntax authority
+### Lexer and parser — Syntax authority
 
-The lexer guarantees only that the input is valid AEON syntax.
+The lexer tokenizes input. The parser determines whether the token stream forms
+valid AEON syntax.
 
 It does not guarantee structure, validity, identity, or meaning.
 
 ---
 
-### AEON Core — Structure & identity authority
+### AEON Core — Structure and identity authority
 
 AEON Core guarantees that the document forms valid structure and can be expressed as an **Assignment Event Stream (AES)**.
 
@@ -52,7 +76,7 @@ It enforces:
 * ordering
 * reference legality (no forward or self references)
 
-AEON Core is the last stage that preserves what was written without interpreting meaning.
+AEON Core is the last stage that preserves what was written without interpreting domain meaning.
 AES is the sole semantic output of AEON Core.
 
 ---
@@ -71,18 +95,24 @@ It may validate:
 AEOS MUST NOT:
 
 * coerce values
-* resolve references
+* materialize references
 * inject defaults
 * compute derived values
 * interpret meaning
+
+By default, AEOS does not resolve references. With explicit schema opt-in, AEOS
+may follow a bounded reference chain structurally so it can validate terminal
+literal form. This does not rewrite AES, materialize the document, or move
+meaning into validation.
 
 > AEOS validates representations, not interpretations. 
 
 ---
 
-### Tonic — Meaning authority
+### Consumer-selected Tonic — Meaning authority
 
-A Tonic is the only layer allowed to interpret meaning.
+A trusted, consumer-selected Tonic or materializer is the layer allowed to
+interpret meaning.
 
 It may:
 
@@ -96,12 +126,13 @@ It MUST:
 * operate deterministically
 * not mutate AES
 * not override upstream failures
+* run only because the consumer selected it, not because the document requested it
 
 > Meaning exists only at this layer. 
 
 ---
 
-## 3. Deferred meaning
+## 4. Deferred meaning
 
 A core AEON invariant is:
 
@@ -126,7 +157,7 @@ It does not endorse the claim.
 
 ---
 
-## 4. Advisory Declarations and Contract Verification
+## 5. Advisory declarations and contract verification
 
 Headers, profiles, schemas, and datatype hints are **claims**, not proofs.
 
@@ -152,6 +183,10 @@ a:number = 0
 
 The document **claims** `a` is a number. The consumer **verifies** whether this claim matches their contract. The document does not define the contract; the consumer does.
 
+The same rule applies to document-declared modes, profiles, schemas, and
+contracts. A declaration such as `aeon:mode`, `aeon:profile`, or a claimed schema
+ID is a routing hint or claim until trusted consumer policy accepts it.
+
 They MUST NOT:
 
 * select execution behavior automatically
@@ -168,7 +203,7 @@ Consumers must explicitly decide:
 
 ---
 
-## 5. AES as the trust boundary
+## 6. AES as the trust boundary
 
 The **Assignment Event Stream (AES)** is AEON’s stable security boundary.
 
@@ -190,7 +225,7 @@ This prevents premature interpretation and ensures a fully auditable representat
 
 ---
 
-## 6. Validation is not interpretation
+## 7. Validation is not interpretation
 
 AEOS and conformant validators:
 
@@ -201,7 +236,7 @@ AEOS and conformant validators:
 They MUST NOT:
 
 * transform values
-* resolve references
+* materialize references
 * interpret semantics
 * materialize objects
 
@@ -210,7 +245,7 @@ It does not create meaning.
 
 ---
 
-## 7. Reference safety
+## 8. Reference safety
 
 AEON enforces strict reference rules:
 
@@ -225,9 +260,10 @@ Downstream reference behavior must be explicit and controlled.
 
 ---
 
-## 8. Tonic as a Security Boundary
+## 9. Tonic as a security boundary
 
-Tonics are a critical security boundary.
+Tonics are a critical security boundary. They must be selected by consumer
+policy, not by document self-assertion.
 
 The key enforcement: **AES is immutable**.
 
@@ -274,7 +310,7 @@ implementation-facing limits and CLI flags.
 
 ---
 
-## 9. Pre-Materialization Validation
+## 10. Pre-materialization validation
 
 A critical practical benefit of layered separation: **validation occurs before meaning is materialized**.
 
@@ -286,7 +322,7 @@ Input → Materialize → Consumer validates (too late)
 AEON pipeline:
 ```
 Input → AES (immutable) → AEOS validates form → 
-If valid, Tonic interprets → If invalid, reject before materialization
+If valid, consumer-selected Tonic interprets → If invalid, reject before materialization
 ```
 
 This means consumers can reject input at the validation layer without ever materializing it into runtime objects.
@@ -297,10 +333,10 @@ Example:
 temperature:number = 0
 ```
 
-* Syntax: valid ✅ (Lexer)
+* Syntax: valid ✅ (lexer and parser)
 * Structure: valid ✅ (AEON Core)
 * Form: valid ✅ (AEOS confirms it's a number)
-* Meaning: rejected ❌ (Tonic: "We expect Celsius. This document claims no unit. Reject.")
+* Meaning: rejected ❌ (consumer-selected Tonic: "We expect Celsius. This document claims no unit. Reject.")
 
 **Result:** The document is rejected before any runtime interpretation. No materialized object. No downstream error handling needed.
 
@@ -308,25 +344,29 @@ Other parsers can't do this because they've already materialized the data. AEON 
 
 ---
 
-## 10. Fail-closed behavior
+## 11. Fail-closed behavior
 
-AEON systems should fail closed:
+Security-sensitive AEON systems should fail closed:
 
 * syntax failure → stop
 * structure failure → no AES
 * schema failure → no interpretation (by default)
 * tonic failure → no runtime output
 
-No silent recovery.
+No silent recovery into trusted output.
 No partial trust.
+
+Parser or tooling recovery modes may exist for editors, diagnostics, or repair
+workflows. Recovery output must not be treated as trusted AES for validation,
+materialization, signing, or policy decisions.
 
 ---
 
-## 11. Why AEON separates layers
+## 12. Why AEON separates layers
 
 AEON enforces single-dimension layers as a **security and correctness requirement**.
 
-### 10.1 The problem with combined layers
+### 12.1 The problem with combined layers
 
 Systems that combine parsing, validation, coercion, and interpretation introduce hidden coupling:
 
@@ -341,7 +381,7 @@ This leads to a critical failure:
 
 ---
 
-### 10.2 Single-dimension constraint
+### 12.2 Single-dimension constraint
 
 AEON enforces:
 
@@ -356,7 +396,7 @@ This ensures:
 
 ---
 
-### 10.3 Prevention of implicit trust escalation
+### 12.3 Prevention of implicit trust escalation
 
 Example:
 
@@ -377,13 +417,13 @@ In AEON:
 
 * AEOS may confirm it is *integer-representable*
 * but it MUST NOT convert it
-* only the Tonic may decide meaning
+* only a trusted, consumer-selected Tonic or materializer may decide meaning
 
 > No layer can upgrade trust without explicit authority.
 
 ---
 
-### 10.4 Composability and auditability
+### 12.4 Composability and auditability
 
 By isolating concerns:
 
@@ -396,7 +436,7 @@ Each layer remains simple and auditable.
 
 ---
 
-### 10.5 Observability
+### 12.5 Observability
 
 Because AEON preserves AES before interpretation:
 
@@ -409,7 +449,7 @@ No information is lost to early transformation.
 
 ---
 
-### 10.6 Failure isolation
+### 12.6 Failure isolation
 
 Failures are precise:
 
@@ -422,7 +462,7 @@ Each failure corresponds to a specific unproven guarantee.
 
 ---
 
-### 10.7 Determinism and non-interference
+### 12.7 Determinism and non-interference
 
 Layers do not overlap responsibilities:
 
@@ -434,16 +474,17 @@ Layers do not overlap responsibilities:
 
 ---
 
-## 12. Security summary
+## 13. Security summary
 
 AEON’s security model is defined by these principles:
 
 * **Input may claim; input may not authorize**
 * **Each layer proves exactly one thing**
 * **Validation constrains form, not meaning**
-* **Meaning is deferred to trusted materializers**
+* **Meaning is deferred to trusted, consumer-selected materializers**
 * **AES is the stable trust boundary**
 * **No stage may assume unproven guarantees**
+* **Signatures establish provenance and integrity, not truth**
 
 In short:
 
