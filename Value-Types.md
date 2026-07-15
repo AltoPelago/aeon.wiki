@@ -155,7 +155,7 @@ bits2:radix[2] = %1011
 Encoding:
 
 ```aeon
-blob:encoding = $QmFzZTY0IQ==
+blob:encoding = &QmFzZTY0IQ==
 ```
 
 These literal families are useful because they are recognized directly, rather than being hidden inside strings.

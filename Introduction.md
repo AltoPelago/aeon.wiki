@@ -132,7 +132,7 @@ enabled:boolean = true
 feature:toggle = on
 color:hex = #FF00AA
 bits:radix = %1011
-blob:encoding = $QmFzZTY0IQ==
+blob:encoding = &QmFzZTY0IQ==
 ```
 
 Temporal values:
