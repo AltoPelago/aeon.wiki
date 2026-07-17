@@ -177,22 +177,22 @@ page:node = <page(:string = "Hello")>
 
 produces AES paths including `$.page` and `$.page[0]`.
 
-Use `[*]` when one rule should apply to every indexed child:
+Use a SANSA `selector` when one rule should apply to every child:
 
 ```ts
 const schema = {
   rules: [
     { path: '$.measurements', constraints: { type: 'ListNode', datatype: 'list<number>' } },
-    { path: '$.measurements[*]', constraints: { type: 'NumberLiteral', datatype: 'number' } }
+    { selector: '$.measurements.*', constraints: { type: 'NumberLiteral', datatype: 'number' } }
   ]
 };
 ```
 
-The wildcard child rule validates matching children. A required wildcard rule means every matched child must satisfy the rule; it does not mean the literal path `$.measurements[*]` must exist as a separate binding.
+The selector rule validates matching children. A required selector rule means the selector must match at least one actual AES event path, and every matched child must satisfy the rule.
 
 ### Selectors
 
-Exact `path` rules target one canonical path. `selector` rules target matching paths by shape.
+Exact `path` rules target one SANSA path. `selector` rules target matching paths by SANSA selector shape.
 
 ```ts
 const schema = {
@@ -207,15 +207,17 @@ Selector segments:
 
 | Segment | Meaning |
 |---|---|
-| `*` | One member segment at this position |
-| `**` | Zero or more descendant segments |
-| `[*]` | One indexed child segment |
+| `.*` | One structural segment at this position |
+| `.**` | Zero or more descendant segments |
 
 Examples:
 
 - `$.*.contact.name` matches one member segment before `contact.name`, such as `$.primary.contact.name`.
 - `$.**.contact.name` matches `contact.name` at any descendant depth.
 - `$.*.**.contact.name` starts matching after one required member segment.
+- `$.measurements.*` matches indexed children such as `$.measurements[0]`.
+
+SANSA deliberately does not define `[*]` as a selector form. Schemas that need list/item expansion use `selector` with `.*`.
 
 A rule must use either `path` or `selector`, not both.
 
@@ -464,11 +466,11 @@ aeos:schema = {
 
   rules:list<object> = [
     {
-      path:string = "$.people[*].postcode"
+      selector:sansa = $.people.*.postcode
       constraints:object = {
         reference:string = "require"
         reference_kind:string = "clone"
-        reference_target_path:string = "$.postcodes[*]"
+        reference_target_path:sansa = $.postcodes.*
         type:string = "IntegerLiteral"
         min_value:string = "1000"
         max_value:string = "9999"
@@ -485,11 +487,11 @@ The same idea in runtime `SchemaV1` form:
 const schema = {
   rules: [
     {
-      path: '$.people[*].postcode',
+      selector: '$.people.*.postcode',
       constraints: {
         reference: 'require',
         reference_kind: 'clone',
-        reference_target_path: '$.postcodes[*]',
+        reference_target_path: '$.postcodes.*',
         type: 'IntegerLiteral',
         min_value: '1000',
         max_value: '9999',

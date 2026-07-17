@@ -61,8 +61,8 @@ Attributes live in a separate namespace from ordinary data members.
 Examples:
 
 ```aeon
-$.user@role
-$.user@["profile.name"]
+$.user.@.role
+$.user.@.["profile.name"]
 ~user@role
 ~user@meta.["x.y"]
 ```
