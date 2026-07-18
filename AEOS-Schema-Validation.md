@@ -36,7 +36,7 @@ aeos:schema = {
   world:string = "open"
   rules:list<object> = [
     {
-      path:string = "$.person.name"
+      path:sansa = $.person.name
       constraints:object = {
         required:boolean = true
         type:string = "StringLiteral"
