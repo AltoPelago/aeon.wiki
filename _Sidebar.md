@@ -12,6 +12,7 @@
 
 - [Structure & Syntax](./Structure-Syntax)
 - [Value Types](./Value-Types)
+- [SANSA Paths & Selectors](./SANSA-Paths-and-Selectors)
 - [Addressing & References](./Addressing-and-References)
 - [Comments & Annotations](./Comments-and-Annotations)
 - [Canonical Form](./Canonical-Form)

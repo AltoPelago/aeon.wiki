@@ -1,0 +1,131 @@
+# SANSA Paths and Selectors
+
+SANSA means **Semantic Address NameSpace Abstraction**.
+
+SANSA is the portable address language used to identify or select locations in a semantic address namespace. AEON implements SANSA address literals through the `sansa` datatype, AEOS uses SANSA paths and selectors in schema rules, and tools can use SANSA to inspect or extract document structure.
+
+## Exact Paths
+
+An exact path identifies one location.
+
+```aeon
+path:sansa = $.contact.name
+item:sansa = $.inventory.items[0].sku
+quoted:sansa = $.inventory.["items.with.dots"][2]
+attribute:sansa = $.contact.name.@.unit
+```
+
+Common segment forms:
+
+- `$` starts at the absolute root.
+- `?` starts at a contextual root supplied by the consumer.
+- `.name` selects a bare member.
+- `.["name.with.punctuation"]` selects a quoted member.
+- `[0]` selects a zero-based position.
+- `.@.name` enters the attribute address space and selects an attribute.
+
+## Selectors
+
+A selector can match more than one location.
+
+```aeon
+allItems:sansa = $.inventory.items.*
+allSkus:sansa = $.inventory.items.*.sku
+allDescendants:sansa = $.inventory.**
+pattern:sansa = $.items.("item?*").sku
+```
+
+Selector forms:
+
+- `*` selects direct children.
+- `**` selects descendants.
+- `("item?*")` selects member names by pattern, where `?` matches one character and `*` matches zero or more characters.
+
+SANSA deliberately uses `.*` for list/member expansion. It does not use JSONPath-style `[*]`.
+
+## Attribute Address Space
+
+Attributes are addressed through `.@.`.
+
+```aeon
+unit:sansa = $.reading.@.unit
+allAttributes:sansa = $.reading.@.*
+deepAttributes:sansa = $.record.**.@.*
+```
+
+Compact spellings such as `$.reading@unit` may be accepted by some compatibility tools, but the canonical SANSA form uses `.@.`.
+
+## Filters
+
+SANSA selectors can include filters.
+
+```aeon
+strings:sansa = $.inventory.items.*%string
+objects:sansa = $.inventory.items.*%object
+semanticStrings:sansa = $.inventory.items.*#string
+```
+
+The current AEON tooling distinguishes:
+
+- `%kind` filters by representation kind, such as string, number, object, list, or boolean.
+- `#type` filters by declared semantic datatype where the source exposes one.
+
+The parser can understand the filter syntax independently of whether a particular consumer evaluates that filter.
+
+## Qualified Address Literals
+
+SANSA address literals may carry a qualifier expression after `:`.
+
+```aeon
+numberOrNan:sansa = $.result:number|nan
+tupleAddress:sansa = $.point:tuple<x><y>
+csvAddress:sansa = $.inventory:csv[","]
+```
+
+The qualifier is structured syntax. SANSA itself does not assign the final meaning. AEON validates and preserves the accepted syntax, while consumers decide whether to interpret, ignore, or reject a qualifier.
+
+## SANSA Values in AEON
+
+Use the `sansa` datatype when an AEON document needs to carry an address as data.
+
+```aeon
+requiredField:sansa = $.contact.name
+lineItems:sansa = $.invoice.lines.*
+externalSelector:sansa = $.inventory:csv[","]
+```
+
+A `sansa` value is not automatically resolved by AEON Core. It is a preserved address literal for a consumer, schema, tool, or resolver.
+
+## Not the Same as References
+
+AEON references use `~` and `~>`.
+
+```aeon
+copy = ~contact.name
+pointer = ~>contact
+```
+
+References must target an already-bound exact path. SANSA selectors such as `*`, `**`, filters, and patterns are for selector-aware consumers, not for Core reference resolution.
+
+## Practical Examples
+
+```aeon
+inventory:object = {
+  items:list<object> = [
+    {
+      sku:string = "A-100"
+      qty:int = 12
+    }
+    {
+      sku:string = "B-200"
+      qty:int = 5
+    }
+  ]
+}
+
+firstSku:sansa = $.inventory.items[0].sku
+allSkus:sansa = $.inventory.items.*.sku
+allInventory:sansa = $.inventory.**
+```
+
+Use the SANSA playground on the website when you want to load AEON source and see which paths or values a SANSA address selects.

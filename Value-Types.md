@@ -19,6 +19,7 @@ Common scalar value families:
 - hex
 - radix
 - encoding
+- sansa address literals
 - date, time, datetime, and ZRUT
 - separator literals
 
@@ -200,6 +201,32 @@ path:sep = ^"root/main/file.aeon"
 ```
 
 They are useful when a value is naturally structured by separators, but should still remain a single literal.
+
+## SANSA Address Literals
+
+SANSA means **Semantic Address NameSpace Abstraction**.
+
+AEON reserves the `sansa` datatype for address literals.
+
+```aeon
+path:sansa = $.contact.name
+contextual:sansa = ?.name
+selector:sansa = $.inventory.items.*.sku
+deep:sansa = $.inventory.**
+attribute:sansa = $.reading.@.unit
+```
+
+A `sansa` value carries a path or selector as data. AEON Core validates and preserves the accepted literal form, but it does not resolve the address, expand selectors, interpret qualifiers, or authorize access to the target.
+
+That makes `sansa` different from references:
+
+```aeon
+target:sansa = $.contact.name
+copy = ~contact.name
+pointer = ~>contact
+```
+
+The first line stores an address. The second and third lines create AEON reference values.
 
 ## Objects
 
