@@ -53,7 +53,7 @@ allAttributes:sansa = $.reading.@.*
 deepAttributes:sansa = $.record.**.@.*
 ```
 
-Compact spellings such as `$.reading@unit` may be accepted by some compatibility tools, but the canonical SANSA form uses `.@.`.
+Compact spellings such as `$.reading@unit` are not valid SANSA v1 addresses. Attribute traversal uses `.@.`.
 
 ## Filters
 
