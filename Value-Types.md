@@ -206,7 +206,7 @@ They are useful when a value is naturally structured by separators, but should s
 
 SANSA means **Semantic Address NameSpace Abstraction**.
 
-AEON reserves the `sansa` datatype for address literals.
+AEON reserves the `sansa` datatype for address literals. In strict mode, SANSA address literal values use the reserved `:sansa` annotation.
 
 ```aeon
 path:sansa = $.contact.name

@@ -33,6 +33,8 @@ allItems:sansa = $.inventory.items.*
 allSkus:sansa = $.inventory.items.*.sku
 allDescendants:sansa = $.inventory.**
 pattern:sansa = $.items.("item?*").sku
+literalStar:sansa = $.items.("item\\*").sku
+literalQuestion:sansa = $.items.("item\\?").sku
 ```
 
 Selector forms:
@@ -40,6 +42,7 @@ Selector forms:
 - `*` selects direct children.
 - `**` selects descendants.
 - `("item?*")` selects member names by pattern, where `?` matches one character and `*` matches zero or more characters.
+- Inside a decoded name pattern, `\?` and `\*` match literal wildcard characters.
 
 SANSA deliberately uses `.*` for list/member expansion. It does not use JSONPath-style `[*]`.
 
