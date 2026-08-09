@@ -105,7 +105,7 @@ Dates, times, and zone-aware timestamps are first-class:
 birthday:date = 1990-06-15
 alarm:time = 07:00Z
 created:datetime = 2025-01-01T09:30:00Z
-meeting:zrut = 2025-01-01T09:30:00Z&Australia/Melbourne
+meeting:wtc = 2025-01-01T09:30:00Z&Australia/Melbourne
 ```
 
 ## Structured Annotations

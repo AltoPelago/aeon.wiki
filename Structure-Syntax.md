@@ -163,7 +163,10 @@ Tuples use `( ... )` and also preserve order, but are a distinct structural kind
 
 ```aeon
 point:tuple = (12, 42)
+rgb:triple<number, number, number> = (255, 128, 0)
 ```
+
+`triple` is a reserved tuple alias for three-position values.
 
 Tuple elements use the same anonymous child-head forms:
 

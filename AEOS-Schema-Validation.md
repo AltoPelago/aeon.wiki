@@ -153,7 +153,7 @@ Each rule binds a canonical path to a set of constraints:
 | `attributes` | object | Constraints for named attribute entries |
 | `closed_attributes` | `boolean` | Reject unknown attribute entries at this attribute-object level |
 
-Common `type` values include `StringLiteral`, `IntegerLiteral`, `FloatLiteral`, `NumberLiteral`, `BooleanLiteral`, `ToggleLiteral`, `NullLiteral`, `NaNLiteral`, `InfinityLiteral`, `ObjectNode`, `ListNode`, `TupleLiteral`, `NodeLiteral`, `CloneReference`, and `PointerReference`.
+Common `type` values include `StringLiteral`, `IntegerLiteral`, `FloatLiteral`, `NumberLiteral`, `BooleanLiteral`, `ToggleLiteral`, `NullLiteral`, `NaNLiteral`, `InfinityLiteral`, `DateLiteral`, `TimeLiteral`, `DateTimeLiteral`, `WTCDateTimeLiteral`, `ObjectNode`, `ListNode`, `TupleLiteral`, `NodeLiteral`, `CloneReference`, and `PointerReference`.
 
 ### Indexed Children
 

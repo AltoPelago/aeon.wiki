@@ -132,6 +132,7 @@ enabled:boolean = true
 feature:toggle = on
 color:hex = #FF00AA
 bits:radix = %1011
+price:decimal = %19.9900
 blob:encoding = &QmFzZTY0IQ==
 ```
 
@@ -141,7 +142,7 @@ Temporal values:
 day:date = 2025-01-01
 time:time = 09:30Z
 stamp:datetime = 2025-01-01T09:30:00Z
-meeting:zrut = 2025-01-01T09:30:00Z&Australia/Melbourne
+meeting:wtc = 2025-01-01T09:30:00Z&Australia/Melbourne
 ```
 
 Containers:
@@ -155,6 +156,7 @@ settings:object = {
 items:list = ["a", "b", "c"]
 measurements:list = [@{unit:string = "cm"}:number = 3]
 point:tuple = (:number = 1, :number = 2)
+rgb:triple<number, number, number> = (255, 128, 0)
 ```
 
 Separator literals:

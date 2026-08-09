@@ -20,7 +20,7 @@ Common scalar value families:
 - radix
 - encoding
 - sansa address literals
-- date, time, datetime, and ZRUT
+- date, time, datetime, and WTC
 - separator literals
 
 Structural value families:
@@ -151,7 +151,10 @@ Radix:
 ```aeon
 bits:radix = %1011
 bits2:radix[2] = %1011
+price:decimal = %19.9900
 ```
+
+`decimal` is the reserved alias for radix-10 digit forms.
 
 Encoding:
 
@@ -183,13 +186,13 @@ Datetime:
 stamp:datetime = 2025-01-01T09:30:00Z
 ```
 
-ZRUT:
+WTC:
 
 ```aeon
-meeting:zrut = 2025-01-01T09:30:00Z&Australia/Melbourne
+meeting:wtc = 2025-01-01T09:30:00Z&Australia/Melbourne
 ```
 
-ZRUT is AEON’s zone-aware datetime form.
+WTC means With Temporal Context. It carries a temporal value plus a temporal reference after `&`, such as a named timezone, resolver-local context, or geographic position.
 
 ## Separator Literals
 
@@ -265,6 +268,12 @@ point:tuple = (12, 42)
 
 Tuples are useful when position matters more than key names.
 
+`triple` is a reserved tuple alias for three-position values:
+
+```aeon
+rgb:triple<number, number, number> = (255, 128, 0)
+```
+
 Tuple elements may also carry anonymous heads:
 
 ```aeon
@@ -331,7 +340,9 @@ count:number = 42
 active:toggle = on
 created:date = 2025-01-01
 bits:radix = %1011
+price:decimal = %19.9900
 tags:list = ["demo", "wiki"]
+rgb:triple<number, number, number> = (255, 128, 0)
 ```
 
 For the full literal rules, reserved datatype names, and exact edge cases, the formal source is the value types reference in the spec set.
