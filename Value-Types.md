@@ -199,7 +199,7 @@ WTC means With Temporal Context. It carries a temporal value plus a temporal ref
 Separator literals are compact text-like values introduced by `^`.
 
 ```aeon
-size:sep[x] = ^300x250
+size:sep["x"] = ^300x250
 path:sep = ^"root/main/file.aeon"
 ```
 

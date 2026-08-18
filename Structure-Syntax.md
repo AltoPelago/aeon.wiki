@@ -139,11 +139,11 @@ count:number = 42
 items:list = ["a", "b"]
 ```
 
-Some datatypes may also carry separator specs:
+Some datatypes may also carry datatype clarifiers:
 
 ```aeon
-size:sep[x] = ^300x250
-grid:set[x][y] = ^100x200y300
+size:sep["x"] = ^300x250
+grid:set["x", "y"] = ^100x200y300
 ```
 
 ## Values

@@ -172,7 +172,7 @@ rgb:triple<number, number, number> = (255, 128, 0)
 Separator literals:
 
 ```aeon
-size:sep[x] = ^300x250
+size:sep["x"] = ^300x250
 path:sep = ^"root/main/file.aeon"
 ```
 

@@ -7,7 +7,7 @@ Index of all normative AEON v1 specification documents. These live in the [aeoni
 | Document | Scope |
 |---|---|
 | **AEON-spec-v1.md** | Core v1 overview: document model, value families, structural syntax surface, behaviour modes |
-| **structure-syntax-v1.md** | Binding shape, key syntax, attributes, separator specs, list/tuple behaviour |
+| **structure-syntax-v1.md** | Binding shape, key syntax, attributes, datatype clarifiers, list/tuple behaviour |
 | **value-types-v1.md** | Value kinds, reserved datatypes, literal families, container forms, reference-bearing values |
 | **addressing-references-v1.md** | Canonical paths, quoted segments, attribute selectors, reference forms, legality rules |
 | **comments-annotations-v1.md** | Plain comments, structured channels, reserved meanings, deterministic attachment |

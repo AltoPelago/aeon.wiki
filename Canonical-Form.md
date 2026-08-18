@@ -103,13 +103,13 @@ Separator literals are also normalized.
 Example:
 
 ```aeon
-size:sep[x] =^300x250
+size:sep["x"] =^300x250
 ```
 
 becomes:
 
 ```aeon
-size:sep[x] = ^300x250
+size:sep["x"] = ^300x250
 ```
 
 Quoted segments inside separator literals keep their meaning while still following canonical escaping rules.

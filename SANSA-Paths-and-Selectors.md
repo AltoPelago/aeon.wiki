@@ -83,9 +83,12 @@ SANSA address literals may carry a qualifier expression after `:`.
 numberOrNan:sansa = $.result:number|nan
 tupleAddress:sansa = $.point:tuple<x><y>
 csvAddress:sansa = $.inventory:csv[","]
+dotSeparated:sansa = $.version:sep["."]
 ```
 
 The qualifier is structured syntax. SANSA itself does not assign the final meaning. AEON validates and preserves the accepted syntax, while consumers decide whether to interpret, ignore, or reject a qualifier.
+
+Qualifier datatype clarifiers use the same syntax as AEON datatype annotations: one optional bracketed list containing string or numeric values. Separator values are strings, so `$.version:sep["."]` is valid, while old spellings such as `$.version:sep[.]` or repeated lists such as `$.grid:sep["|"][">"]` are not valid SANSA v1 address literals.
 
 ## SANSA Values in AEON
 

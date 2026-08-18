@@ -190,8 +190,8 @@ The conventions are declared in the header. The `close:envelope` block carries i
 When a value is naturally structured by separators but should remain a single literal:
 
 ```aeon
-resolution:sep[x] = ^1920x1080
-ip:sep[.] = ^192.168.1.1
+resolution:sep["x"] = ^1920x1080
+ip:sep["."] = ^192.168.1.1
 path:sep = ^"root/main/file.aeon"
 ```
 
