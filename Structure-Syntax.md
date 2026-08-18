@@ -5,12 +5,13 @@ AEON is built around bindings.
 The canonical binding shape is:
 
 ```aeon
-key@{attributes}:type = value
+key\identity\@{attributes}:type = value
 ```
 
-That means every binding can have four visible parts:
+That means every binding can have these visible parts:
 
 - a key
+- an optional structural identity
 - optional attributes
 - an optional datatype annotation
 - a value
@@ -81,7 +82,7 @@ user@{role:string = "admin"}:object = {
 The canonical order is:
 
 ```aeon
-key@{...}:type = value
+key\id\@{...}:type = value
 ```
 
 Not:
@@ -96,6 +97,36 @@ An attribute block may appear only once in a binding, node, or anonymous child h
 
 ```aeon
 temperature@{unit:string = "celsius", source:string = "sensor"}:number = 21.5
+```
+
+## Structural Identities
+
+Structural identities give a binding or anonymous child value a stable occurrence identity without turning that identity into ordinary data.
+
+```aeon
+person\person-1\:object = {
+  name\name-1\:string = "Ada"
+}
+
+items:list = [
+  \item-1\:string = "red",
+  \item-2\@{source:string = "user"}:string = "green"
+]
+```
+
+The syntax is `\id\`. It appears after the key or anonymous child marker position, and before attributes and datatype:
+
+```aeon
+field\field-1\@{source:string = "user"}:string = "value"
+```
+
+Structural identities are preserved in parser, AES, and canonical output metadata. They do not change the canonical path of the binding. Within one document, structural identity values must be unique.
+
+These are invalid:
+
+```aeon
+field@{source:string = "user"}\field-1\:string = "value" // identity after attributes
+id = \field-1\                                              // identity as value
 ```
 
 ## Datatype Annotations

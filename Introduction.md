@@ -5,12 +5,13 @@ AEON is a human-readable, typed, semantics-first data notation.
 At its core, an AEON document is a sequence of bindings:
 
 ```aeon
-key@{attributes}:type = value
+key\identity\@{attributes}:type = value
 ```
 
 That one line captures most of the language:
 
 - `key` names the binding
+- `\identity\` optionally gives the structural occurrence a stable identity
 - `@{attributes}` attaches optional metadata
 - `:type` declares the intended datatype
 - `value` holds the assigned value
@@ -58,13 +59,14 @@ This example shows three common ideas:
 The canonical binding surface is:
 
 ```aeon
-key@{attributes}:type = value
+key\identity\@{attributes}:type = value
 ```
 
 Common pieces of syntax:
 
 - `=` assigns a value
 - `:` introduces a datatype annotation
+- `\id\` adds optional structural identity metadata before attributes and datatype
 - `@{...}` adds attributes
 - `,` and newline act as structural separators depending on context
 - `~name` and `~>name` express explicit references
@@ -111,10 +113,18 @@ Not:
 key:type@{meta = "x"} = value
 ```
 
+Structural identity comes before attributes and datatype:
+
+```aeon
+key\id\@{meta = "x"}:type = value
+```
+
+It is preserved as metadata and does not change the binding's canonical path.
+
 Lists, tuples, and node children can also carry anonymous local heads:
 
 ```aeon
-values:list = [:number = 3, @{unit:string = "cm"}:number = 4]
+values:list = [\v1\:number = 3, \v2\@{unit:string = "cm"}:number = 4]
 ```
 
 These heads annotate the immediate anonymous child. They are not root bindings and they are not object members.
