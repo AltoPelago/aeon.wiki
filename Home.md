@@ -117,7 +117,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Implementation/package line:** 0.12.0
+- **Implementation/package line:** 0.12.1
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -127,4 +127,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.12.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** v0.12.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
