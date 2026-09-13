@@ -472,14 +472,18 @@ aeos:schema = {
         reference_kind:string = "clone"
         reference_target_path:sansa = $.postcodes.*
         type:string = "IntegerLiteral"
-        min_value:string = "1000"
-        max_value:string = "9999"
+        min_value:number = 1000
+        max_value:number = 9999
         resolve_reference_form:boolean = true
       }
     }
   ]
 }
 ```
+
+Native `.aeos` source authors numeric bounds as AEON numbers. Runtime
+`SchemaV1` and portable JSON retain the exact canonical lexemes as strings so
+large integers and precise decimals remain lossless.
 
 The same idea in runtime `SchemaV1` form:
 
