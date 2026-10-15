@@ -74,13 +74,16 @@ List and tuple element order is preserved. They are not reordered.
 
 ### Implementation Note: 0.15.0 Reference Round Trips
 
-The current implementation can sort a clone before its target. For example,
+The current writers can sort a clone or pointer before its target. For example,
 `source = { value = 7 }` followed by `copy = ~source` is accepted, but canonical
 key ordering emits `copy` first; reparsing then reports `FORWARD_REFERENCE`.
 The examples alignment playground retains executed TODO regressions for this
-issue. Do not assume every canonical rewrite is a valid round trip: reparse
-and check diagnostics before replacing an accepted source document. This is
-an implementation limitation, not a change to reference legality.
+issue. The canonical-ordering contract needs clarification; Core still forbids
+forward references. Sorting can also make an originally invalid forward
+reference appear valid, so canonicalization success is not input validation.
+Validate the original source before rewriting it, then recompile and check
+diagnostics before replacing an accepted source document with canonical text.
+No dependency-aware ordering fix is included in 0.15.0.
 
 ## Numbers
 
