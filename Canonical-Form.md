@@ -72,6 +72,16 @@ Canonical form sorts:
 
 List and tuple element order is preserved. They are not reordered.
 
+### Implementation Note: 0.15.0 Reference Round Trips
+
+The current implementation can sort a clone before its target. For example,
+`source = { value = 7 }` followed by `copy = ~source` is accepted, but canonical
+key ordering emits `copy` first; reparsing then reports `FORWARD_REFERENCE`.
+The examples alignment playground retains executed TODO regressions for this
+issue. Do not assume every canonical rewrite is a valid round trip: reparse
+and check diagnostics before replacing an accepted source document. This is
+an implementation limitation, not a change to reference legality.
+
 ## Numbers
 
 Canonical numbers are normalized.

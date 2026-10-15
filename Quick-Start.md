@@ -1,6 +1,7 @@
 # Quick Start
 
-Pick a language, install the library, and parse your first AEON document.
+Pick a language, install the published 0.15.0 library, and parse your first AEON
+document. The language remains AEON v1.
 
 ## The AEON Document
 
@@ -19,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install @altopelago/aeon-runtime @altopelago/aeon-core @altopelago/aeos-core
+npm install --ignore-scripts @altopelago/aeon-runtime@0.15.0 @altopelago/aeon-core@0.15.0 @altopelago/aeos-core@0.15.0
 ```
 
 ### Parse
@@ -32,6 +33,9 @@ const source = fs.readFileSync('./hello.aeon', 'utf8');
 
 const result = runRuntime(source, { mode: 'strict', output: 'json' });
 
+if (result.meta.errors.length > 0) {
+  throw new Error(JSON.stringify(result.meta.errors));
+}
 console.log("Greeting:", result.document.greeting);
 console.log("Diagnostics:", result.meta.errors);
 ```
@@ -64,6 +68,9 @@ if (!schemaResult.ok) {
 }
 
 const loaded = runRuntime(source, { mode: 'strict', output: 'json' });
+if (loaded.meta.errors.length > 0) {
+  throw new Error(JSON.stringify(loaded.meta.errors));
+}
 console.log("Greeting:", loaded.document.greeting);
 ```
 
@@ -73,6 +80,9 @@ console.log("Greeting:", loaded.document.greeting);
 import { runRuntime } from '@altopelago/aeon-runtime';
 
 const result = runRuntime('greeting:string = "Hello"', { output: 'json' });
+if (result.meta.errors.length > 0) {
+  throw new Error(JSON.stringify(result.meta.errors));
+}
 console.log(result.document);
 ```
 
@@ -84,16 +94,14 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-aeon-core = "0.9"
-aeon-finalize = "0.9"
+altopelago-aeon = "=0.15.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
 ### Parse into a typed struct
 
 ```rust
-use aeon_core::CompileOptions;
-use aeon_finalize::{from_aeon_str, FinalizeOptions};
+use altopelago_aeon::{LoadOptions, load_file};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
@@ -102,17 +110,9 @@ struct HelloDocument {
 }
 
 fn main() {
-    let source = std::fs::read_to_string("hello.aeon")
-        .expect("failed to read hello.aeon");
-
-    let document: HelloDocument = from_aeon_str(
-        &source,
-        CompileOptions::default(),
-        FinalizeOptions::default(),
-    )
-    .expect("failed to load AEON document");
-
-    println!("Greeting: {}", document.greeting);
+    let loaded = load_file::<HelloDocument, _>("hello.aeon", LoadOptions::default())
+        .expect("failed to load AEON document");
+    println!("Greeting: {}", loaded.document.greeting);
 }
 ```
 
@@ -120,12 +120,21 @@ fn main() {
 
 ### Install
 
-The Python implementation is currently dependency-free and imported from source.
+Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install altopelago-aeon==0.15.0
+```
+
+This installs the native Rust-backed package from PyPI. It does not silently
+fall back to the repository's pure-Python reference implementation.
 
 ### Parse and print
 
 ```python
-from aeon import load_file
+from altopelago.aeon import load_file
 from pathlib import Path
 
 loaded = load_file(Path("hello.aeon"))
@@ -138,6 +147,40 @@ Or access values by canonical path:
 ```python
 print("Greeting:", loaded.require("$.greeting"))
 ```
+
+`load_file` and `load_text` return JSON-profile application data. For schema
+validation, pass a serialized schema contract via `schema=` or an artifact
+path via `schema_file=`; native event records use properties such as
+`event.path`, not dictionary access. The native loader does not take the old
+reference implementation's `LoadOptions` object.
+
+For metadata-preserving navigation without JSON materialization, opt into
+Pytonic:
+
+```python
+from altopelago.aeon import pytonic
+
+document = pytonic.loads('status = |approved|')
+status = document["status"]
+print(status.address)        # $.status
+print(status.value.kind)     # SymbolicLiteral
+print(status.value.decoded)  # approved
+```
+
+Pytonic views are immutable and support SANSA Query. Experimental mutation
+planning and target validation are separate from schema approval; mutation
+apply is not exposed. Strict JSON loading rejects symbols rather than silently
+turning them into ordinary strings.
+
+## Upgrading Namespace Consumers
+
+The 0.15.0 TypeScript SANSA adapter uses portable node topology:
+`$.value[0]` identifies a node head; its first content item is
+`$.value[0][0]`. Representation names use PascalCase, reference payload paths
+are absolute portable strings, and binding/head metadata stay distinct.
+These changes affect consumers of that adapter, not ordinary JSON loader calls
+or AEON source syntax. See the
+[migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.15.0.md).
 
 ## What Just Happened
 
