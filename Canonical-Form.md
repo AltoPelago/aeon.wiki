@@ -64,26 +64,50 @@ The header comes first.
 
 ## Ordering
 
-Canonical form sorts:
+Canonical form orders:
 
 - top-level bindings after the header
 - object keys
 - attribute keys
 
-List and tuple element order is preserved. They are not reordered.
+At each sortable scope, it emits the smallest eligible decoded key under
+Unicode scalar ordering. Eligibility is recalculated after every emission:
+references constrain which entries may come next. Dependencies already
+satisfied by enclosing scopes do not block the current scope.
 
-### Implementation Note: 0.15.0 Reference Round Trips
+List, tuple and node-child positions are preserved. They are not reordered.
 
-The current writers can sort a clone or pointer before its target. For example,
-`source = { value = 7 }` followed by `copy = ~source` is accepted, but canonical
-key ordering emits `copy` first; reparsing then reports `FORWARD_REFERENCE`.
-The examples alignment playground retains executed TODO regressions for this
-issue. The canonical-ordering contract needs clarification; Core still forbids
-forward references. Sorting can also make an originally invalid forward
-reference appear valid, so canonicalization success is not input validation.
-Validate the original source before rewriting it, then recompile and check
-diagnostics before replacing an accepted source document with canonical text.
-No dependency-aware ordering fix is included in 0.15.0.
+### Implementation Note: 0.16.0 Reference-Safe Defaults
+
+The published TypeScript, Rust, native Python and WASM writers now default to
+`reference-safe-v1`, aligned with `canonical-cts-v1-snapshot-0.4`. For example:
+
+```aeon
+d = 3
+c = 2
+b = ~c
+a = 1
+```
+
+Its canonical body order is `a, c, b, d`: emitting `c` makes `b` eligible before
+`d`. A clone or pointer remains a reference to the same target, not an inlined
+value. The writer validates authored Core references before sorting or adding
+a default header, then validates emitted reference legality. Missing, forward
+and self references fail rather than being repaired. Success is not GP profile
+or AEOS schema approval.
+
+Historical 0.15.0 output could move a reference before its target. The examples
+now exercise the corrected published behavior as ordinary passing tests, not
+TODOs. Library callers that need historical source bytes can explicitly select
+`lexical-v1`; it does not validate authored references. The formatter CLIs and
+WASM process pipeline do not provide that compatibility flag.
+
+Keep stored digests and signatures tied to their original byte contract.
+Integrity event hashing and receipt verification retain their separate legacy
+assignment projection in 0.16.0; they do not hash the new source ordering.
+Canonical source text, portable AES logical bytes and integrity event bytes
+are distinct contracts. See the
+[0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md).
 
 ## Numbers
 

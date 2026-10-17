@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.15.0 library, and parse your first AEON
+Pick a language, install the published 0.16.0 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts @altopelago/aeon-runtime@0.15.0 @altopelago/aeon-core@0.15.0 @altopelago/aeos-core@0.15.0
+npm install --ignore-scripts @altopelago/aeon-runtime@0.16.0 @altopelago/aeon-core@0.16.0 @altopelago/aeos-core@0.16.0
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.15.0"
+altopelago-aeon = "=0.16.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.15.0
+python -m pip install altopelago-aeon==0.16.0
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -171,6 +171,15 @@ Pytonic views are immutable and support SANSA Query. Experimental mutation
 planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
+
+## Upgrading to 0.16.0
+
+Canonical source formatting now uses reference-safe ordering and rejects
+invalid authored references before sorting. Generic arguments must be types;
+numeric clarifiers are preserved exactly rather than converted to host numbers.
+See the [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
+for byte compatibility, parser AST changes and exact GP/radix validation.
+Historical integrity verification bytes are unchanged.
 
 ## Upgrading Namespace Consumers
 

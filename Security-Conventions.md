@@ -70,7 +70,9 @@ close:envelope = {
 
 ## Integrity
 
-The integrity block contains a hash of the document's canonical form:
+An integrity convention must specify exactly which bytes it hashes; canonical
+source text, portable AES logical bytes and an integrity event projection are
+not interchangeable. An illustrative integrity block is:
 
 ```aeon
 integrity:integrityBlock = {
@@ -79,7 +81,11 @@ integrity:integrityBlock = {
 }
 ```
 
-Because AEON has a deterministic [canonical form](./Canonical-Form), the same document always produces the same hash. This makes integrity verification reliable across implementations.
+Determinism applies within a named byte contract. AEON 0.16.0 changes default
+source [canonical ordering](./Canonical-Form), but integrity event hashing and
+receipt verification retain their separate historical assignment projection.
+Do not recanonicalize signed payloads with a new default and assume existing
+hashes or signatures remain valid.
 
 ## Signatures
 

@@ -139,12 +139,24 @@ count:number = 42
 items:list = ["a", "b"]
 ```
 
+Generic arguments must be datatype descriptors, for example `list<string>`
+or `list<custom[1.0]>`. Bare numeric or string arguments such as `custom<1.0>`
+or `custom<"name">` are invalid in AEON, accepted AES, Telex and validated Film.
+
 Some datatypes may also carry datatype clarifiers:
 
 ```aeon
 size:sep["x"] = ^300x250
 grid:set["x", "y"] = ^100x200y300
 ```
+
+Numeric clarifiers follow value-number normalization and remain exact:
+`1.00` becomes `1.0`, while `9007199254740993` is not rounded. In 0.16.0,
+TypeScript and pure-Python parser ASTs retain numeric clarifiers as
+`NumberLiteral` nodes; quoted clarifiers remain strings. Core preserves the
+claim, while GP and datatype consumers check its meaning. For example,
+`radix[2.00]` and `radix[2e0]` denote integral base 2, but
+`radix[2.0000000000000001]` must not be rounded to base 2.
 
 ## Values
 

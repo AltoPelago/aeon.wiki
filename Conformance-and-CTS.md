@@ -34,11 +34,17 @@ for the exact state of a given version.
 |---|---|---|---|
 | Core | ✅ | ✅ | ✅ |
 | AES | ✅ | ✅ | ✅ |
-| Canonical | ✅ | ✅ | — |
+| Canonical | ✅ | ✅ | ✅ |
 | Annotations | ✅ | ✅ | ✅ |
 | AEOS | ✅ | ✅ | ✅ |
 
 ## Running CTS
+
+AEON 0.16.0 uses immutable `canonical-cts-v1-snapshot-0.4` for its reference-safe
+default contract. Check the implementation-owned
+[claims manifest](https://github.com/AltoPelago/aeon/blob/main/conformance/cts-claims.json)
+for exact snapshot identifiers and entry points. Package versions, AEON v1 and
+CTS snapshot versions are separate; historical snapshots are not rewritten.
 
 ### TypeScript
 

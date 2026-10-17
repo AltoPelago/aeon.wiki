@@ -39,25 +39,28 @@ The TypeScript implementation is now published on npm under the `@altopelago`
 scope. For application integrations, start with the runtime package:
 
 ```bash
-npm install --ignore-scripts @altopelago/aeon-runtime@0.15.0
+npm install --ignore-scripts @altopelago/aeon-runtime@0.16.0
 ```
 
 Lower-level packages are available for focused parser, AES, AEOS, canonical,
 CLI, and WebAssembly use cases.
 
-Rust and native Python are also published at 0.15.0:
+Rust and native Python are also published at 0.16.0:
 
 ```bash
-cargo add altopelago-aeon@0.15.0
+cargo add altopelago-aeon@0.16.0
 # In a CPython 3.12–3.14 virtual environment:
-python -m pip install altopelago-aeon==0.15.0
+python -m pip install altopelago-aeon==0.16.0
 ```
 
 Python applications import `altopelago.aeon`, not the separate pure-Python
 reference package. See [Quick Start](./Quick-Start) for executable examples.
+The [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
+covers reference-safe canonical ordering, type-only generic arguments and exact
+numeric clarifiers. Historical integrity verification bytes are unchanged.
 Consumers of the TypeScript SANSA namespace adapter should read the
 [0.15.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.15.0.md).
-The package release changes adapter topology/metadata, not the AEON v1 language line.
+Those adapter changes were introduced in 0.15.0 and remain in 0.16.0; the language line is AEON v1.
 
 Package changes are tracked in the implementation
 [changelog](https://github.com/AltoPelago/aeon/blob/main/CHANGELOG.md).
@@ -131,7 +134,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Implementation/package line:** 0.15.0
+- **Implementation/package line:** 0.16.0
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -141,4 +144,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.15.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** v0.16.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
