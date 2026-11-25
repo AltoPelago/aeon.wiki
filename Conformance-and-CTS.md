@@ -47,12 +47,21 @@ default contract. Check the implementation-owned
 for exact snapshot identifiers and entry points. Package versions, AEON v1 and
 CTS snapshot versions are separate; historical snapshots are not rewritten.
 
+Run from an implementation repository checkout with the matching CTS checkout
+prepared as described in the [repository setup guide](https://github.com/AltoPelago/aeon#repository-setup).
+Set `AEONITE_CTS_ROOT` to the absolute `cts` directory in that checkout when it
+is outside the default family layout. These are source-runner commands, not APIs
+installed by the native Python package. Verify the claims manifest and immutable
+snapshot files before running a lane.
+
 ### TypeScript
 
 ```bash
 cd implementations/typescript
 pnpm install && pnpm build
-pnpm test:cts:all
+pnpm test:cts:core
+pnpm test:cts:aes
+pnpm test:cts:canonical
 ```
 
 Individual suites:
@@ -67,7 +76,9 @@ pnpm test:cts:annotations
 
 ```bash
 cd implementations/rust
-cargo test
+python3 tools/run_cts.py core
+python3 tools/run_cts.py aes
+python3 tools/run_cts.py canonical
 ```
 
 ### Python
@@ -75,17 +86,10 @@ cargo test
 ```bash
 cd implementations/python
 
-# Core CTS
-node ../../scripts/cts-source-lane-runner.mjs \
-  --sut ./bin/aeon-python \
-  --cts ../../cts/core/v1/core-cts.v1.json \
-  --lane core
-
-# AES CTS
-node ../../scripts/cts-source-lane-runner.mjs \
-  --sut ./bin/aeon-python \
-  --cts ../../cts/aes/v1/aes-cts.v1.json \
-  --lane aes
+# Requires a supported source Python interpreter (see implementation README).
+python3 tools/run_cts.py core
+python3 tools/run_cts.py aes
+python3 tools/run_cts.py canonical
 ```
 
 ## CTS Protocol
