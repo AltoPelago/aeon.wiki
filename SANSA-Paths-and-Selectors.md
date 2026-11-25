@@ -46,6 +46,52 @@ Selector forms:
 
 SANSA deliberately uses `.*` for list/member expansion. It does not use JSONPath-style `[*]`.
 
+## Child identity selectors in 0.17.0
+
+A structural identity is an alias for selecting a direct child, not a new canonical
+address or a document-wide search. With an authoritative AEON SDK namespace:
+
+```aeon
+inventory = {
+  items = [
+    \item1\ = { name\name1\ = "Widget" }
+    \item2\ = { name\name2\ = "Bracket" }
+  ]
+}
+selected:sansa = $.inventory.items.\item1\.\name1\
+```
+
+The selected result keeps its structural address, `$.inventory.items[0].name`.
+Each identity segment traverses one child relationship. A scoped root's incoming
+identity is outside child selection; a missing match produces an empty Binding Set.
+Two matching direct children are ambiguous in a generic namespace. Valid AEON also
+requires document-wide unique identities. Neither an identity string nor its reuse
+proves that an occurrence survived deletion/replacement.
+
+Identity/property evaluation requires a capable namespace. Plain data fields named
+`identity`, `key` or `tag` do not grant authority. Parsing a stored literal is inert.
+
+## Member, node and head properties
+
+```aeon
+entry:node = <book()>
+member:sansa = $.*&key("entry")
+container:sansa = $.**&tag("book")
+head:sansa = $.**&headTag("book")
+```
+
+`key` tests an exposed member or attribute key, including empty and quoted Unicode
+keys; positional indexes and node heads are not member keys. `tag` selects the
+node container (`$.entry` here). `headTag` selects the direct head
+(`$.entry[0]`); text equal to `book` does not thereby become a tagged node.
+
+Read-only SDK Resolve/direct Query and selected portable AEOS consumers are
+supported as documented in the [support matrix](https://github.com/AltoPelago/aeon/blob/main/docs/property-selector-support.md).
+Pure Python is Resolve-only; native Pytonic Query is a separate API. Core literals,
+legacy incapable adapters, references and mutation callers do not automatically
+acquire these capabilities. Identity/property inspection allowances are logical
+limits, not bounds on every adapter construction, allocation or projection cost.
+
 ## Attribute Address Space
 
 Attributes are addressed through `.@.`.
@@ -111,7 +157,7 @@ copy = ~contact.name
 pointer = ~>contact
 ```
 
-References must target an already-bound exact path. SANSA selectors such as `*`, `**`, filters, and patterns are for selector-aware consumers, not for Core reference resolution.
+In 0.17.0, references share constrained SANSA structural-path parsing and must target an already-bound exact structural location. Identity/property/recursive selectors, wildcards, filters and patterns are not admitted as references, even when one happens to match only one binding. See [Addressing and References](./Addressing-and-References).
 
 ## Practical Examples
 

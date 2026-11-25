@@ -26,21 +26,22 @@ Not all suites are required for all implementations. Canonical and annotation su
 
 ## Current Implementation Status
 
-The maintained TypeScript, Rust, and Python implementations are intended to stay
-CTS-green for the surfaces they claim. Check implementation CI and release notes
-for the exact state of a given version.
+AEON 0.17.0 is published for TypeScript, Rust and native Python. Conformance is
+claimed per implementation, entrypoint and immutable snapshot, not by a blanket
+all-features checkmark. The implementation-owned
+[claims manifest](https://github.com/AltoPelago/aeon/blob/main/conformance/cts-claims.json)
+records exact versions, selected surfaces and runner commands. Check that manifest,
+implementation CI and release evidence for the exact artifact you use.
 
-| Suite | TypeScript | Rust | Python |
-|---|---|---|---|
-| Core | ✅ | ✅ | ✅ |
-| AES | ✅ | ✅ | ✅ |
-| Canonical | ✅ | ✅ | ✅ |
-| Annotations | ✅ | ✅ | ✅ |
-| AEOS | ✅ | ✅ | ✅ |
+The 0.17.0 source claims select Core 0.6, AES 0.6 and reference-safe canonical 0.5.
+The selected experimental property/AEOS profiles keep their own status; publication
+does not promote them to stable CTS claims or imply exhaustive platform/performance
+qualification. Native Python package support is distinct from pure-Python source
+APIs; the latter does not include a Query evaluator.
 
 ## Running CTS
 
-AEON 0.16.0 uses immutable `canonical-cts-v1-snapshot-0.4` for its reference-safe
+AEON 0.17.0 uses immutable `canonical-cts-v1-snapshot-0.5` for its reference-safe
 default contract. Check the implementation-owned
 [claims manifest](https://github.com/AltoPelago/aeon/blob/main/conformance/cts-claims.json)
 for exact snapshot identifiers and entry points. Package versions, AEON v1 and

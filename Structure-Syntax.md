@@ -67,7 +67,18 @@ Quoted keys:
 'display label' = 3
 ```
 
-Use quoted keys when the key contains spaces, punctuation-as-data, or other characters that are not safe in a bare key.
+Use quoted keys when the key contains spaces, punctuation-as-data, or other characters that are not safe in a bare key. Non-ASCII names such as `"é"` are quoted.
+
+AEON 0.17.0 also accepts ordinary empty-string object and attribute keys:
+
+```aeon
+"" = "value"
+reading@{"" = "unit"} = 42
+```
+
+Duplicate decoded keys are still rejected, including duplicate empty names. Empty
+identities, node tags, datatypes and local-space names are not introduced. The
+empty-member address `$.[""]` is distinct from root `$`.
 
 ## Attributes
 
@@ -101,7 +112,7 @@ temperature@{unit:string = "celsius", source:string = "sensor"}:number = 21.5
 
 ## Structural Identities
 
-Structural identities give a binding or anonymous child value a stable occurrence identity without turning that identity into ordinary data.
+Structural identities label bindings or anonymous child values for name-based selection and ordering metadata without turning the label into ordinary data. Reusing a label after replacement does not prove occurrence continuity.
 
 ```aeon
 person\person-1\:object = {
@@ -151,7 +162,7 @@ grid:set["x", "y"] = ^100x200y300
 ```
 
 Numeric clarifiers follow value-number normalization and remain exact:
-`1.00` becomes `1.0`, while `9007199254740993` is not rounded. In 0.16.0,
+`1.00` becomes `1.0`, while `9007199254740993` is not rounded. Since 0.16.0,
 TypeScript and pure-Python parser ASTs retain numeric clarifiers as
 `NumberLiteral` nodes; quoted clarifiers remain strings. Core preserves the
 claim, while GP and datatype consumers check its meaning. For example,

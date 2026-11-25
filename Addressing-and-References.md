@@ -9,6 +9,18 @@ Use these pages together:
 - [SANSA Paths and Selectors](./SANSA-Paths-and-Selectors) explains address syntax such as `$.contact.name`, `$.items.*.sku`, `$.items.**`, quoted segments, attribute address space, and filters.
 - This page explains how AEON uses exact target paths for `~` and `~>` references.
 
+## The 0.17.0 path-only contract
+
+Clone and pointer references share constrained SANSA structural-path parsing while
+retaining AEON's reference legality rules. This does not admit arbitrary selectors.
+For example, use `[1]`, not the legacy noncompliant spelling `[01]`. Child identity
+and property selectors remain read-only selection features of admitted consumers,
+not reference aliases, even when their result cardinality is one.
+
+Empty ordinary member names can be addressed with `$.[""]`; they are distinct
+from root. Metadata identity labels do not replace canonical structural paths.
+See the [0.17.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md).
+
 ## The Boundary
 
 These forms are related, but they do different jobs:
@@ -124,7 +136,7 @@ These are rejected:
 - forward references
 - missing targets
 - illegal self-references
-- selector references that would match more than one target or require expansion
+- identity/property/recursive selectors, wildcards, filters and patterns, even if a particular namespace would yield one target
 
 Examples:
 

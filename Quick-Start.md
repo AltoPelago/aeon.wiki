@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.16.0 library, and parse your first AEON
+Pick a language, install the published 0.17.0 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts @altopelago/aeon-runtime@0.16.0 @altopelago/aeon-core@0.16.0 @altopelago/aeos-core@0.16.0
+npm install --ignore-scripts @altopelago/aeon-runtime@0.17.0 @altopelago/aeon-core@0.17.0 @altopelago/aeos-core@0.17.0
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.16.0"
+altopelago-aeon = "=0.17.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.16.0
+python -m pip install altopelago-aeon==0.17.0
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -172,7 +172,23 @@ planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
 
-## Upgrading to 0.16.0
+## Upgrading to 0.17.0
+
+Read the [0.17.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
+before upgrading readers or adapters. References use constrained SANSA structural
+paths and reject legacy noncompliant index spellings. Read-only child identities
+and selected key/tag/head properties use capable namespaces and return structural
+paths; they are not new reference or mutation syntax. Ordinary object/attribute
+keys may be empty, with duplicate checks retained; older readers may reject them.
+
+Use the [support matrix](https://github.com/AltoPelago/aeon/blob/main/docs/property-selector-support.md)
+for the exact SDK, native Pytonic and portable AEOS entrypoints. Pure Python has
+standalone Resolve, not a Query evaluator or implicit native fallback. Published
+SANSA 0.15.0/AES Telex 0.3.2 providers remain independently versioned. Experimental
+profiles are not promoted by publication; newline/local positional work is deferred
+to 0.17.1.
+
+## Earlier 0.16.0 canonical migration
 
 Canonical source formatting now uses reference-safe ordering and rejects
 invalid authored references before sorting. Generic arguments must be types;

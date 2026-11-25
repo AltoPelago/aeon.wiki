@@ -77,10 +77,11 @@ satisfied by enclosing scopes do not block the current scope.
 
 List, tuple and node-child positions are preserved. They are not reordered.
 
-### Implementation Note: 0.16.0 Reference-Safe Defaults
+### Reference-safe defaults introduced in 0.16.0
 
-The published TypeScript, Rust, native Python and WASM writers now default to
-`reference-safe-v1`, aligned with `canonical-cts-v1-snapshot-0.4`. For example:
+The published 0.17.0 TypeScript, Rust, native Python and WASM writers retain
+`reference-safe-v1`, introduced in 0.16.0. The 0.17.0 source claims select
+`canonical-cts-v1-snapshot-0.5`; the earlier 0.16.0 claim used snapshot 0.4. For example:
 
 ```aeon
 d = 3
@@ -104,10 +105,12 @@ WASM process pipeline do not provide that compatibility flag.
 
 Keep stored digests and signatures tied to their original byte contract.
 Integrity event hashing and receipt verification retain their separate legacy
-assignment projection in 0.16.0; they do not hash the new source ordering.
+assignment projection in 0.17.0; they do not hash the new source ordering.
 Canonical source text, portable AES logical bytes and integrity event bytes
 are distinct contracts. See the
-[0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md).
+[0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
+for the original ordering change and the [0.17.0 guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
+for current addressing/reader compatibility.
 
 ## Numbers
 

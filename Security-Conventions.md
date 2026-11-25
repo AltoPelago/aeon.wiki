@@ -81,8 +81,8 @@ integrity:integrityBlock = {
 }
 ```
 
-Determinism applies within a named byte contract. AEON 0.16.0 changes default
-source [canonical ordering](./Canonical-Form), but integrity event hashing and
+Determinism applies within a named byte contract. AEON 0.16.0 introduced the
+default source [canonical ordering](./Canonical-Form) retained in 0.17.0; integrity event hashing and
 receipt verification retain their separate historical assignment projection.
 Do not recanonicalize signed payloads with a new default and assume existing
 hashes or signatures remain valid.
