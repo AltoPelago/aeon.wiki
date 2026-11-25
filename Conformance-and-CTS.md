@@ -48,7 +48,7 @@ for exact snapshot identifiers and entry points. Package versions, AEON v1 and
 CTS snapshot versions are separate; historical snapshots are not rewritten.
 
 Run from an implementation repository checkout with the matching CTS checkout
-prepared as described in the [repository setup guide](https://github.com/AltoPelago/aeon#repository-setup).
+prepared as described in the [repository setup guide](https://github.com/AltoPelago/aeon#repository-layout-and-development).
 Set `AEONITE_CTS_ROOT` to the absolute `cts` directory in that checkout when it
 is outside the default family layout. These are source-runner commands, not APIs
 installed by the native Python package. Verify the claims manifest and immutable
