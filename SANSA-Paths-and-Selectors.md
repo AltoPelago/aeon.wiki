@@ -95,7 +95,7 @@ evaluate it. Pure Python supports standalone Resolve, while native Pytonic
 has a separate Query API. The [property-selector guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/property-selector-support.md)
 includes the tagged-node API boundaries alongside its historical 0.17.0 notes.
 
-The RC retires `&headTag` and removes the separate portable node head.
+AEON 0.18.0 retires `&headTag` and removes the separate portable node head.
 Migrate paths and predicates according to the target they selected in the
 former representation. See the [migration guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md).
 

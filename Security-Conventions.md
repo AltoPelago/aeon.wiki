@@ -82,7 +82,7 @@ integrity:integrityBlock = {
 ```
 
 Determinism applies within a named byte contract. AEON 0.16.0 introduced the
-default source [canonical ordering](./Canonical-Form) retained by the RC.
+default source [canonical ordering](./Canonical-Form) retained in 0.18.0.
 Integrity event hashing and receipt verification have a separate byte contract.
 The [node migration](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md) changes node-containing source and carriers.
 Do not recanonicalize signed payloads with a new default and assume existing
