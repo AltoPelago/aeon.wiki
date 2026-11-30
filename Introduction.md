@@ -223,7 +223,9 @@ In practice:
 
 - `transport` allows untyped non-header bindings and allows custom datatype labels
 - `strict` requires explicit datatypes on ordinary named values and uses the reserved Core datatype surface
-- `custom` allows custom datatype labels. A standalone tagged node already makes the node kind explicit in both modes
+- `custom` also requires explicit datatypes on ordinary named values and allows custom datatype labels
+
+A standalone tagged node already makes the node kind explicit in both typed modes.
 
 Examples:
 

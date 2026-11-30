@@ -9,7 +9,7 @@ Use these pages together:
 - [SANSA Paths and Selectors](./SANSA-Paths-and-Selectors) explains address syntax such as `$.contact.name`, `$.items.*.sku`, `$.items.**`, quoted segments, attribute address space, and filters.
 - This page explains how AEON uses exact target paths for `~` and `~>` references.
 
-## Exact paths
+## Shared paths for references and SANSA
 
 Clone and pointer references share constrained SANSA structural-path parsing while
 retaining AEON's reference legality rules. This does not admit arbitrary selectors.

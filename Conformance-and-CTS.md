@@ -44,6 +44,9 @@ it is outside the default family layout.
 
 ### TypeScript
 
+Use the repository's Node.js version in `.nvmrc` and pnpm version in
+`implementations/typescript/package.json`.
+
 ```bash
 cd implementations/typescript
 pnpm install --frozen-lockfile --ignore-scripts
@@ -55,6 +58,9 @@ pnpm test:cts:film
 
 ### Rust
 
+Use the pinned Rust toolchain, Python 3 for the wrapper, and Node.js on
+`PATH` for the shared Core, AES and Canonical runner.
+
 ```bash
 cd implementations/rust
 python3 tools/run_cts.py node-model-core
@@ -64,6 +70,9 @@ python3 tools/run_cts.py node-model-sansa
 ```
 
 ### Pure Python
+
+Use Python 3.12 or newer and make `node` available on `PATH` for the shared
+Core, AES and Canonical runner.
 
 ```bash
 cd implementations/python
@@ -77,15 +86,15 @@ The [release claims manifest](https://github.com/AltoPelago/aeon/blob/de691abe8c
 Package, language and CTS snapshot versions are independent. Historical
 snapshots retain their published inputs and expectations.
 
-## CTS Protocol
+## Runner Interfaces
 
-CTS runners communicate with implementations through a standard JSON protocol. Each implementation exposes a CLI adapter that:
-
-1. Accepts AEON input
-2. Runs the requested operation (parse, format, validate)
-3. Emits structured JSON output
-
-This means the same test suite validates all three languages against identical expectations.
+The Core, AES and Canonical source runners can use a JSON protocol to pass
+AEON input to a CLI adapter and compare its structured output with the
+fixture expectations. Other lanes use the interface under test. For example,
+the pure-Python SANSA lane calls the Resolve API directly, the Rust SANSA
+lane includes an SDK integration test, and the TypeScript AES events and Film
+lanes call their provider or codec APIs. The pinned fixtures and release
+claims identify the expectations for each lane.
 
 ## Authority Surfaces
 
