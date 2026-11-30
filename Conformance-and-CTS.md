@@ -26,11 +26,11 @@ Not all suites are required for all implementations. Canonical and annotation su
 
 ## Current Implementation Status
 
-AEON `0.18.0-rc.1` is published for TypeScript, Rust and native Python.
+AEON `0.18.0` is published for TypeScript, Rust and native Python.
 Qualification refers to the exact implementation and immutable snapshot.
-The candidate selects the [frozen experimental revised-node snapshots](https://github.com/aeonite-org/aeonite-cts/tree/62f077d40f4658b1870e2bec3b1bdc078d9bc829/cts)
+The release selects the [frozen experimental revised-node snapshots](https://github.com/aeonite-org/aeonite-cts/tree/62f077d40f4658b1870e2bec3b1bdc078d9bc829/cts)
 against the [frozen specification revision](https://github.com/aeonite-org/aeonite-specs/tree/7fd63f608aaa5925af21a49e5285ddc29f6910e6).
-See the [release claims manifest](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/conformance/cts-claims.json)
+See the [release claims manifest](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/conformance/cts-claims.json)
 for the lanes and commands recorded for each implementation. TypeScript Film
 qualification covers reading. The pure-Python source runner is distinct from
 the native PyPI wheel.
@@ -38,7 +38,7 @@ the native PyPI wheel.
 ## Running CTS
 
 Use the exact release source and frozen CTS checkout, following the
-[repository setup guide](https://github.com/AltoPelago/aeon/tree/de691abe8c1f16493f45720fd753547cf126f62f#repository-layout-and-development).
+[repository setup guide](https://github.com/AltoPelago/aeon/tree/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d#repository-layout-and-development).
 Set `AEONITE_CTS_ROOT` to the absolute `cts` directory of that checkout when
 it is outside the default family layout.
 
@@ -82,7 +82,7 @@ python3 tools/run_cts.py node-model-canonical
 python3 tools/run_cts.py node-model-sansa
 ```
 
-The [release claims manifest](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/conformance/cts-claims.json) also lists the Python carrier tests.
+The [release claims manifest](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/conformance/cts-claims.json) also lists the Python carrier tests.
 Package, language and CTS snapshot versions are independent. Historical
 snapshots retain their published inputs and expectations.
 

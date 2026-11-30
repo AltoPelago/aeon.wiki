@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.18.0-rc.1 library, and parse your first AEON
+Pick a language, install the published 0.18.0 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0-rc.1 @altopelago/aeon-core@0.18.0-rc.1 @altopelago/aeos-core@0.18.0-rc.1
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0 @altopelago/aeon-core@0.18.0 @altopelago/aeos-core@0.18.0
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.18.0-rc.1"
+altopelago-aeon = "=0.18.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.18.0rc1
+python -m pip install altopelago-aeon==0.18.0
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -172,7 +172,7 @@ planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
 
-## Upgrading to 0.18.0-rc.1
+## Upgrading to 0.18.0
 
 Declare a node directly as `<tag("Hello", "World")>`. The tag carries its
 identity and attributes. Within a named scope the tag supplies the key, and in
@@ -181,11 +181,22 @@ references such as `~tag[0]` still select the first child after a same-name
 migration. SANSA over portable AES now uses `$.tag[0]` for that child. The old
 portable `$.tag[0][0]` path had an extra node-head level.
 
+For a typed node, move the datatype onto the tag. For example,
+`person:node = <person("Alice")>` becomes `<person:node("Alice")>`.
+The first child is still `$.person[0]`. A custom datatype such as
+`<person:Record("Alice")>` requires custom or transport mode.
+
+For saved Telex, recover the source with the producing release and migrate it
+before exporting new Telex. With the 0.18.0 Rust CLI, run
+`aeon-rust inspect revised.aeon --telex`. Read the new stream with the revised
+consumer and verify that `$.tag` carries tag `tag` and `$.tag[0]` contains
+`"Hello"`. Keep the original bytes for signature verification and recovery.
+
 Review names and metadata case by case where the old binding key and tag
 differed. Re-encode saved node-containing carrier data and update stored paths
 and selectors before cutover. Use `&tag("tag")` for intrinsic tags.
 The `&headTag` selector was retired. See the
-[0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md).
+[0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md).
 
 ## What Just Happened
 

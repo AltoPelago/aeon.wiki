@@ -79,8 +79,8 @@ List, tuple and node-child positions are preserved. They are not reordered.
 
 ### Reference-safe defaults introduced in 0.16.0
 
-The 0.18.0-rc.1 writers retain `reference-safe-v1`, introduced in 0.16.0.
-The candidate selects the frozen revised-node Canonical snapshot. See
+The 0.18.0 writers retain `reference-safe-v1`, introduced in 0.16.0.
+The release selects the frozen revised-node Canonical snapshot. See
 [Conformance and CTS](./Conformance-and-CTS). For example:
 
 ```aeon
@@ -111,7 +111,7 @@ are distinct contracts. See the
 [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
 for the original ordering change and the [0.17.0 guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
 for the previous reader migration. See the
-[0.18.0 guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md) for tagged nodes and carrier paths.
+[0.18.0 guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md) for tagged nodes and carrier paths.
 
 ## Numbers
 

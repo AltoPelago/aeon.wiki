@@ -92,12 +92,12 @@ An explicit child step such as `.*` visits direct children. `$.book[0]`
 selects `"Hello"`, and `$.book.@.role` selects `"cover"`. Property selectors
 require a capable read-only namespace. Storing a SANSA literal does not
 evaluate it. Pure Python supports standalone Resolve, while native Pytonic
-has a separate Query API. The [property-selector guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/property-selector-support.md)
+has a separate Query API. The [property-selector guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/property-selector-support.md)
 includes the tagged-node API boundaries alongside its historical 0.17.0 notes.
 
 The RC retires `&headTag` and removes the separate portable node head.
 Migrate paths and predicates according to the target they selected in the
-former representation. See the [migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md).
+former representation. See the [migration guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md).
 
 ## Attribute Address Space
 
