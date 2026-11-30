@@ -222,8 +222,8 @@ AEON Core v1 defines three behavior modes:
 In practice:
 
 - `transport` allows untyped non-header bindings and allows custom datatype labels
-- `strict` requires explicit datatypes on ordinary named values and uses the reserved Core datatype surface
-- `custom` also requires explicit datatypes on ordinary named values and allows custom datatype labels
+- `strict` requires explicit datatypes on ordinary named values and defaults to the reserved Core datatype surface
+- `custom` also requires explicit datatypes on ordinary named values and allows custom datatype labels by default
 
 A standalone tagged node already makes the node kind explicit in both typed modes.
 
