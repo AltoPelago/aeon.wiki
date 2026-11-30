@@ -9,7 +9,7 @@ Use these pages together:
 - [SANSA Paths and Selectors](./SANSA-Paths-and-Selectors) explains address syntax such as `$.contact.name`, `$.items.*.sku`, `$.items.**`, quoted segments, attribute address space, and filters.
 - This page explains how AEON uses exact target paths for `~` and `~>` references.
 
-## The 0.17.0 path-only contract
+## Exact paths
 
 Clone and pointer references share constrained SANSA structural-path parsing while
 retaining AEON's reference legality rules. This does not admit arbitrary selectors.
@@ -20,6 +20,13 @@ not reference aliases, even when their result cardinality is one.
 Empty ordinary member names can be addressed with `$.[""]`; they are distinct
 from root. Metadata identity labels do not replace canonical structural paths.
 See the [0.17.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md).
+
+For `<tag("Hello", "World")>`, SANSA `$.tag[0]`, clone reference
+`~tag[0]` and pointer reference `~>tag[0]` all target `"Hello"`. A SANSA
+selector such as `$.tag.*` may select multiple children and cannot be used as
+a reference. Under the older portable layout, `$.tag[0]` named the head and
+`$.tag[0][0]` named the first child. Same-name AEON references already used
+the direct child index. See the [0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md).
 
 ## The Boundary
 
@@ -110,7 +117,7 @@ e:number = ~["a.b"]
 ```
 
 ```aeon
-page:node = <page(
+<page(
   @{role:string = "title"}:string = "Hello",
   { title:string = "Nested" }
 )>

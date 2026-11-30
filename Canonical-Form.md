@@ -79,9 +79,9 @@ List, tuple and node-child positions are preserved. They are not reordered.
 
 ### Reference-safe defaults introduced in 0.16.0
 
-The published 0.17.0 TypeScript, Rust, native Python and WASM writers retain
-`reference-safe-v1`, introduced in 0.16.0. The 0.17.0 source claims select
-`canonical-cts-v1-snapshot-0.5`; the earlier 0.16.0 claim used snapshot 0.4. For example:
+The 0.18.0-rc.1 writers retain `reference-safe-v1`, introduced in 0.16.0.
+The candidate selects the frozen revised-node Canonical snapshot. See
+[Conformance and CTS](./Conformance-and-CTS). For example:
 
 ```aeon
 d = 3
@@ -100,8 +100,8 @@ or AEOS schema approval.
 Historical 0.15.0 output could move a reference before its target. The examples
 now exercise the corrected published behavior as ordinary passing tests, not
 TODOs. Library callers that need historical source bytes can explicitly select
-`lexical-v1`; it does not validate authored references. The formatter CLIs and
-WASM process pipeline do not provide that compatibility flag.
+`lexical-v1`; it does not validate authored references. Consult the installed entry point for supported ordering options. `lexical-v1`
+is an ordering option, so it cannot restore the retired grammar or carriers.
 
 Keep stored digests and signatures tied to their original byte contract.
 Integrity event hashing and receipt verification retain their separate legacy
@@ -110,7 +110,8 @@ Canonical source text, portable AES logical bytes and integrity event bytes
 are distinct contracts. See the
 [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
 for the original ordering change and the [0.17.0 guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
-for current addressing/reader compatibility.
+for the previous reader migration. See the
+[0.18.0 guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md) for tagged nodes and carrier paths.
 
 ## Numbers
 
@@ -167,13 +168,15 @@ Canonicalization must not silently turn one into the other.
 
 ## Nodes
 
-Node heads also follow a canonical ordering pattern, similar to bindings:
+A canonical tagged node keeps identity, attributes and datatype on its
+declaration, followed by its ordered children:
 
 ```aeon
-tag@{...}:datatype
+<article\article-1\@{role = "body"}:node("Hello")>
 ```
 
-This keeps node rendering stable in the same way key bindings are stable.
+Its tag supplies the key in a named scope. Portable output preserves the
+node at that binding and emits direct indexed child paths.
 
 ## Whitespace
 

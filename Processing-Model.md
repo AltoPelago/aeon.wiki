@@ -42,6 +42,11 @@ AES preserves:
 - spans and provenance
 - symbolic references (unresolved)
 
+For `<article("Hello")>`, portable AES carries a `NodeLiteral` with tag
+`article` at `$.article` and a string at `$.article[0]`. The node record
+carries any authored identity and datatype, and its attributes use
+ordinary attribute paths such as `$.article.@.role`.
+
 AES does **not**:
 - resolve references
 - coerce values

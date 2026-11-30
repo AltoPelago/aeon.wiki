@@ -46,7 +46,7 @@ Selector forms:
 
 SANSA deliberately uses `.*` for list/member expansion. It does not use JSONPath-style `[*]`.
 
-## Child identity selectors in 0.17.0
+## Child identity selectors
 
 A structural identity is an alias for selecting a direct child, not a new canonical
 address or a document-wide search. With an authoritative AEON SDK namespace:
@@ -71,26 +71,33 @@ proves that an occurrence survived deletion/replacement.
 Identity/property evaluation requires a capable namespace. Plain data fields named
 `identity`, `key` or `tag` do not grant authority. Parsing a stored literal is inert.
 
-## Member, node and head properties
+## Member keys and intrinsic node tags
 
 ```aeon
-entry:node = <book()>
-member:sansa = $.*&key("entry")
-container:sansa = $.**&tag("book")
-head:sansa = $.**&headTag("book")
+<book @{role = "cover"}("Hello", <leaf>, <leaf>)>
+member:sansa = $.*&key("book")
+node:sansa = $.*&tag("book")
+leaves:sansa = $.book.*&tag("leaf")
+first:sansa = $.book[0]
+role:sansa = $.book.@.role
 ```
 
-`key` tests an exposed member or attribute key, including empty and quoted Unicode
-keys; positional indexes and node heads are not member keys. `tag` selects the
-node container (`$.entry` here). `headTag` selects the direct head
-(`$.entry[0]`); text equal to `book` does not thereby become a tagged node.
+`&key("book")` tests the exposed member or attribute key. `&tag("book")`
+tests the intrinsic tag of a selected node. Both can match `$.book` here.
+The two indexed `leaf` nodes match by tag at `$.book[1]` and `$.book[2]`.
+Indexes are positions, so the indexed leaves do not match `&key("leaf")`.
+The scoped root exposes its tag and hides its incoming key.
 
-Read-only SDK Resolve/direct Query and selected portable AEOS consumers are
-supported as documented in the [support matrix](https://github.com/AltoPelago/aeon/blob/main/docs/property-selector-support.md).
-Pure Python is Resolve-only; native Pytonic Query is a separate API. Core literals,
-legacy incapable adapters, references and mutation callers do not automatically
-acquire these capabilities. Identity/property inspection allowances are logical
-limits, not bounds on every adapter construction, allocation or projection cost.
+An explicit child step such as `.*` visits direct children. `$.book[0]`
+selects `"Hello"`, and `$.book.@.role` selects `"cover"`. Property selectors
+require a capable read-only namespace. Storing a SANSA literal does not
+evaluate it. Pure Python supports standalone Resolve, while native Pytonic
+has a separate Query API. The [support guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/property-selector-support.md)
+describes API and host boundaries.
+
+The RC retires `&headTag` and removes the separate portable node head.
+Migrate paths and predicates according to the target they selected in the
+former representation. See the [migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md).
 
 ## Attribute Address Space
 
@@ -157,7 +164,7 @@ copy = ~contact.name
 pointer = ~>contact
 ```
 
-In 0.17.0, references share constrained SANSA structural-path parsing and must target an already-bound exact structural location. Identity/property/recursive selectors, wildcards, filters and patterns are not admitted as references, even when one happens to match only one binding. See [Addressing and References](./Addressing-and-References).
+References share constrained SANSA structural-path parsing and must target an already-bound exact structural location. Identity/property/recursive selectors, wildcards, filters and patterns are not admitted as references, even when one happens to match only one binding. See [Addressing and References](./Addressing-and-References).
 
 ## Practical Examples
 

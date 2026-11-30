@@ -35,43 +35,20 @@ New to AEON? Read these in order:
 
 ## Published Packages
 
-The TypeScript implementation is now published on npm under the `@altopelago`
-scope. For application integrations, start with the runtime package:
+The AEON `0.18.0-rc.1` release candidate is published for TypeScript, Rust and
+native Python. AEON remains on the v1 language line.
 
 ```bash
-npm install --ignore-scripts @altopelago/aeon-runtime@0.17.0
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0-rc.1
+cargo add 'altopelago-aeon@=0.18.0-rc.1'
+# In a non-free-threaded CPython 3.12–3.14 virtual environment:
+python -m pip install 'altopelago-aeon==0.18.0rc1'
 ```
 
-Lower-level packages are available for focused parser, AES, AEOS, canonical,
-CLI, and WebAssembly use cases.
-
-Rust and native Python are also published at 0.17.0:
-
-```bash
-cargo add altopelago-aeon@0.17.0
-# In a CPython 3.12–3.14 virtual environment:
-python -m pip install altopelago-aeon==0.17.0
-```
-
-Python applications import `altopelago.aeon`, not the separate pure-Python
-reference package. See [Quick Start](./Quick-Start) for executable examples.
-The [0.17.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
-covers constrained SANSA structural-path references, read-only child identity and
-selected property selectors, ordinary empty keys and Unicode hardening. Results
-retain structural paths; identity reuse is not proof of occurrence continuity.
-SANSA 0.15.0 and AES Telex 0.3.2 keep independent package versions. See the
-[entrypoint support matrix](https://github.com/AltoPelago/aeon/blob/main/docs/property-selector-support.md)
-and [live SANSA playground](https://aeon.altopelago.com/sansa-playground.php).
-
-The earlier [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
-covers reference-safe canonical ordering, type-only generic arguments and exact
-numeric clarifiers. Historical integrity verification bytes are unchanged.
-Consumers of the TypeScript SANSA namespace adapter should read the
-[0.15.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.15.0.md).
-Those adapter changes were introduced in 0.15.0 and remain in 0.17.0; the language line is AEON v1.
-
-Package changes are tracked in the implementation
-[changelog](https://github.com/AltoPelago/aeon/blob/main/CHANGELOG.md).
+See [Quick Start](./Quick-Start) for runnable examples. The
+[0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md) covers intrinsic node tags, direct
+child paths, changes to portable records, and the independently versioned
+SANSA and AES Telex providers.
 
 ## Authority and Implementation Surfaces
 
@@ -142,7 +119,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Implementation/package line:** 0.17.0
+- **Published release candidate:** 0.18.0-rc.1
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -152,4 +129,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** v0.17.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** 0.18.0-rc.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)

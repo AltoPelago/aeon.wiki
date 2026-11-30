@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.17.0 library, and parse your first AEON
+Pick a language, install the published 0.18.0-rc.1 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts @altopelago/aeon-runtime@0.17.0 @altopelago/aeon-core@0.17.0 @altopelago/aeos-core@0.17.0
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0-rc.1 @altopelago/aeon-core@0.18.0-rc.1 @altopelago/aeos-core@0.18.0-rc.1
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.17.0"
+altopelago-aeon = "=0.18.0-rc.1"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.17.0
+python -m pip install altopelago-aeon==0.18.0rc1
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -172,40 +172,20 @@ planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
 
-## Upgrading to 0.17.0
+## Upgrading to 0.18.0-rc.1
 
-Read the [0.17.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.17.0.md)
-before upgrading readers or adapters. References use constrained SANSA structural
-paths and reject legacy noncompliant index spellings. Read-only child identities
-and selected key/tag/head properties use capable namespaces and return structural
-paths; they are not new reference or mutation syntax. Ordinary object/attribute
-keys may be empty, with duplicate checks retained; older readers may reject them.
+Declare a node directly as `<tag("Hello", "World")>`. The tag carries its
+identity and attributes. Within a named scope the tag supplies the key, and in
+an indexed scope the position supplies the address. Existing direct AEON
+references such as `~tag[0]` still select the first child after a same-name
+migration. SANSA over portable AES now uses `$.tag[0]` for that child. The old
+portable `$.tag[0][0]` path had an extra node-head level.
 
-Use the [support matrix](https://github.com/AltoPelago/aeon/blob/main/docs/property-selector-support.md)
-for the exact SDK, native Pytonic and portable AEOS entrypoints. Pure Python has
-standalone Resolve, not a Query evaluator or implicit native fallback. Published
-SANSA 0.15.0/AES Telex 0.3.2 providers remain independently versioned. Experimental
-profiles are not promoted by publication; newline/local positional work is deferred
-to 0.17.1.
-
-## Earlier 0.16.0 canonical migration
-
-Canonical source formatting now uses reference-safe ordering and rejects
-invalid authored references before sorting. Generic arguments must be types;
-numeric clarifiers are preserved exactly rather than converted to host numbers.
-See the [0.16.0 migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.16.0.md)
-for byte compatibility, parser AST changes and exact GP/radix validation.
-Historical integrity verification bytes are unchanged.
-
-## Upgrading Namespace Consumers
-
-The 0.15.0 TypeScript SANSA adapter uses portable node topology:
-`$.value[0]` identifies a node head; its first content item is
-`$.value[0][0]`. Representation names use PascalCase, reference payload paths
-are absolute portable strings, and binding/head metadata stay distinct.
-These changes affect consumers of that adapter, not ordinary JSON loader calls
-or AEON source syntax. See the
-[migration guide](https://github.com/AltoPelago/aeon/blob/main/docs/migration-0.15.0.md).
+Review names and metadata case by case where the old binding key and tag
+differed. Re-encode saved node-containing carrier data and update stored paths
+and selectors before cutover. Use `&tag("tag")` for intrinsic tags.
+The `&headTag` selector was retired. See the
+[0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/de691abe8c1f16493f45720fd753547cf126f62f/docs/migration-0.18.0.md).
 
 ## What Just Happened
 

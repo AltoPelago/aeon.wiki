@@ -93,7 +93,7 @@ Quoted keys are used when the key contains spaces, dots as data, or other non-ba
 
 ## Attributes
 
-Attributes attach metadata to a binding head or node head.
+Attributes attach metadata to a binding, an intrinsic node declaration, or an indexed item.
 
 ```aeon
 user@{role:string = "admin", level:number = 5}:object = {
@@ -201,7 +201,7 @@ References are deterministic and fail closed when invalid. Forward references, m
 AEON also supports tagged node values:
 
 ```aeon
-content:node = <article(
+<article(
   <h1("Hello")>,
   <p("World")>
 )>
@@ -209,7 +209,7 @@ content:node = <article(
 
 Nodes are useful when document structure needs tagged child-bearing values rather than only plain object/list containers.
 
-Node children use the same indexed child model as lists and tuples, so a schema or reference can target paths such as `$.content[0]`.
+In a named scope the tag supplies the key. This node is at `$.article`, and its first child is at `$.article[0]`.
 
 ## Modes
 
@@ -222,8 +222,8 @@ AEON Core v1 defines three behavior modes:
 In practice:
 
 - `transport` allows untyped non-header bindings and allows custom datatype labels
-- `strict` requires datatype annotations and defaults to the reserved core datatype surface
-- `custom` also requires datatype annotations, but allows custom datatype labels
+- `strict` requires explicit datatypes on ordinary named values and uses the reserved Core datatype surface
+- `custom` allows custom datatype labels. A standalone tagged node already makes the node kind explicit in both modes
 
 Examples:
 

@@ -285,7 +285,7 @@ point:tuple = (:number = 12, :number = 42)
 Nodes are tagged values with children.
 
 ```aeon
-content:node = <article(
+<article(
   <h1("Hello")>,
   <p("World")>
 )>
@@ -296,7 +296,7 @@ They are especially useful when structure is more tree-like than object-like.
 Node children can carry anonymous heads too:
 
 ```aeon
-content:node = <article(
+<article(
   @{role:string = "title"}:string = "Hello",
   <p("World")>
 )>
@@ -316,7 +316,7 @@ alias = ~>a
 
 ## Typed and Untyped Use
 
-In `strict` and `custom` modes, non-header bindings are expected to be typed:
+In `strict` and `custom` modes, ordinary non-header bindings are expected to be typed:
 
 ```aeon
 name:string = "AEON"
@@ -330,7 +330,7 @@ name = "AEON"
 
 This lets AEON work both as a transport-friendly notation and as a strongly structured one.
 
-Typed modes require datatypes on non-header bindings. They do not require datatypes on anonymous list elements, tuple elements, or node children unless a profile or schema asks for that.
+An intrinsic tag declares the node kind. Anonymous list, tuple and node children can omit datatypes unless a profile or schema requires one. Node children retain their direct positions.
 
 ## Quick Example
 

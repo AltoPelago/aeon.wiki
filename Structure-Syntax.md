@@ -2,13 +2,13 @@
 
 AEON is built around bindings.
 
-The canonical binding shape is:
+An ordinary named binding has this shape:
 
 ```aeon
 key\identity\@{attributes}:type = value
 ```
 
-That means every binding can have these visible parts:
+An ordinary binding can have these visible parts:
 
 - a key
 - an optional structural identity
@@ -69,7 +69,7 @@ Quoted keys:
 
 Use quoted keys when the key contains spaces, punctuation-as-data, or other characters that are not safe in a bare key. Non-ASCII names such as `"é"` are quoted.
 
-AEON 0.17.0 also accepts ordinary empty-string object and attribute keys:
+AEON accepts ordinary empty-string object and attribute keys:
 
 ```aeon
 "" = "value"
@@ -82,7 +82,7 @@ empty-member address `$.[""]` is distinct from root `$`.
 
 ## Attributes
 
-Attributes attach metadata to a binding head or node head.
+Attributes attach metadata to a binding, an intrinsic node declaration, or an indexed item.
 
 ```aeon
 user@{role:string = "admin"}:object = {
@@ -125,7 +125,7 @@ items:list = [
 ]
 ```
 
-The syntax is `\id\`. It appears after the key or anonymous child marker position, and before attributes and datatype:
+The syntax is `\id\`. It appears after a key or tag, or on an anonymous child head, and before attributes and datatype:
 
 ```aeon
 field\field-1\@{source:string = "user"}:string = "value"
@@ -142,7 +142,7 @@ id = \field-1\                                              // identity as value
 
 ## Datatype Annotations
 
-Datatype annotations come after the key and attributes, and before `=`.
+On ordinary bindings a datatype follows the key and attributes, before `=`. On a node it follows the tag, identity and attributes, before any children.
 
 ```aeon
 name:string = "AEON"
@@ -230,21 +230,37 @@ point:tuple = (:number = 12, :number = 42)
 
 ## Nodes
 
-Nodes are tagged child-bearing values.
+A node declaration carries its own tag, optional identity and attributes,
+and ordered children. In root, object and attribute scopes the tag supplies
+the binding key. Indexed list, tuple and node children use their positions,
+so indexed siblings can repeat a tag.
 
 ```aeon
-content:node = <article(
+<article(
   <h1("Hello")>,
   <p("World")>
 )>
 ```
 
-They are useful when you want named structural elements rather than only plain object/list containers.
+`<ready>` is an empty node and is valid in strict mode without an explicit
+datatype. Put a custom datatype on the declaration itself, such as
+`<page:Article>` in custom or transport mode.
+
+Standalone nodes can also appear inside objects and attribute blocks:
+
+```aeon
+document:object = {
+  <page("Hello")>
+}
+reading@{<marker>}:number = 3
+```
+
+The node paths are `$.document.page` and `$.reading.@.marker`.
 
 Node children may also be anonymously typed or attributed:
 
 ```aeon
-content:node = <article(
+<article(
   @{role:string = "title"}:string = "Hello",
   <p("World")>
 )>

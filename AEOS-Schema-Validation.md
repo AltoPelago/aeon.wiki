@@ -172,10 +172,11 @@ const schema = {
 For example:
 
 ```aeon
-page:node = <page(:string = "Hello")>
+<page(:string = "Hello")>
 ```
 
-produces AES paths including `$.page` and `$.page[0]`.
+produces the tagged node at `$.page` and its string child at `$.page[0]`
+in native events and portable AES. There is no separate head record.
 
 Use a SANSA `selector` when one rule should apply to every child:
 

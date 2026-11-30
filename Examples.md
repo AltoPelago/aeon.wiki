@@ -76,7 +76,7 @@ measurements:list = [
 
 point:tuple = (:number = 12, :number = 42)
 
-content:node = <article(
+<article(
   @{role:string = "title"}:string = "Hello",
   <p("World")>
 )>
@@ -200,7 +200,7 @@ path:sep = ^"root/main/file.aeon"
 For document-like structures where tagged elements matter more than key/value pairs:
 
 ```aeon
-content:node = <article(
+<article(
   <h1("Hello")>,
   <p("World")>
 )>
