@@ -180,6 +180,10 @@ writers emit empty tags. The formatter's opt-in `--warn-newlines` option
 reports advisories without changing canonical text.
 [0.18.1 migration guide](https://github.com/AltoPelago/aeon/blob/c3c741145d4dc8df338f0150cc45b54ca24a4f44/docs/migration-0.18.1.md)
 
+For AEOS rules that need at least one selector match, use `find_at_least: 1`.
+Review overlapping value constraints and rerun schema validation when upgrading.
+[AEOS selector rules](./AEOS-Schema-Validation#selectors)
+
 ## Upgrading to the 0.18.0 node model
 
 Declare a node directly as `<tag("Hello", "World")>`. The tag carries its

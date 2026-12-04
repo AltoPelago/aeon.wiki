@@ -189,7 +189,11 @@ const schema = {
 };
 ```
 
-The selector rule validates matching children. A required selector rule means the selector must match at least one actual AES event path, and every matched child must satisfy the rule.
+The selector rule validates matching children. In AEON 0.18.1,
+`find_at_least: 1` requires at least one matching AES event path.
+`find_at_most` sets an inclusive upper bound. On a supported selector such as
+`$.contacts.*.email`, `required: true` requires the exact child path on each
+eligible parent.
 
 ### Selectors
 
@@ -198,7 +202,7 @@ Exact `path` rules target one SANSA path. `selector` rules target matching paths
 ```ts
 const schema = {
   rules: [
-    { selector: '$.*.contact.name', constraints: { required: true, type: 'StringLiteral' } },
+    { selector: '$.*.contact.name', constraints: { find_at_least: 1, type: 'StringLiteral' } },
     { selector: '$.**.id', constraints: { type: 'StringLiteral' } }
   ]
 };
