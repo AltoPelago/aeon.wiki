@@ -35,17 +35,19 @@ New to AEON? Read these in order:
 
 ## Published Packages
 
-The AEON `0.18.0` release is published for TypeScript, Rust and
+The AEON `0.18.1` release is published for TypeScript, Rust and
 native Python. AEON remains on the v1 language line.
 
 ```bash
-npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0
-cargo add 'altopelago-aeon@=0.18.0'
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.1
+cargo add 'altopelago-aeon@=0.18.1'
 # In a non-free-threaded CPython 3.12–3.14 virtual environment:
-python -m pip install 'altopelago-aeon==0.18.0'
+python -m pip install 'altopelago-aeon==0.18.1'
 ```
 
-See [Quick Start](./Quick-Start) for runnable examples. The
+See [Quick Start](./Quick-Start) for runnable examples. Upgrade readers of
+shared streams and stores before writers emit empty quoted node tags. See the
+[0.18.1 migration guide](https://github.com/AltoPelago/aeon/blob/c3c741145d4dc8df338f0150cc45b54ca24a4f44/docs/migration-0.18.1.md) for empty tags and opt-in newline advisories. The
 [0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md) covers intrinsic node tags, direct
 child paths, changes to portable records, and the independently versioned
 SANSA and AES Telex providers.
@@ -119,7 +121,7 @@ specification and CTS surfaces this implementation follows.
 
 - **Language/spec line:** AEON v1
 - **CTS line:** v1
-- **Published stable release:** 0.18.0
+- **Published stable release:** 0.18.1
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -129,4 +131,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** 0.18.0 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** 0.18.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)

@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.18.0 library, and parse your first AEON
+Pick a language, install the published 0.18.1 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.0 @altopelago/aeon-core@0.18.0 @altopelago/aeos-core@0.18.0
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.1 @altopelago/aeon-core@0.18.1 @altopelago/aeos-core@0.18.1
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.18.0"
+altopelago-aeon = "=0.18.1"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.18.0
+python -m pip install altopelago-aeon==0.18.1
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -172,7 +172,15 @@ planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
 
-## Upgrading to 0.18.0
+## Upgrading to 0.18.1
+
+`<"">` declares a node with an empty tag. In a named scope, the tag binds
+the empty-string key. Upgrade every reader of a shared stream or store before
+writers emit empty tags. The formatter's opt-in `--warn-newlines` option
+reports advisories without changing canonical text.
+[0.18.1 migration guide](https://github.com/AltoPelago/aeon/blob/c3c741145d4dc8df338f0150cc45b54ca24a4f44/docs/migration-0.18.1.md)
+
+## Upgrading to the 0.18.0 node model
 
 Declare a node directly as `<tag("Hello", "World")>`. The tag carries its
 identity and attributes. Within a named scope the tag supplies the key, and in
