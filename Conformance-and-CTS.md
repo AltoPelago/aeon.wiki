@@ -46,9 +46,10 @@ for the implementation-specific lanes and pins. TypeScript Film qualification
 covers reading. The pure-Python source runner and native PyPI wheel have
 separate qualification results.
 
-## Running the Revised-Node and Carrier Lanes
+## Running CTS
 
-Use the exact release source and frozen CTS checkout, following the
+The commands below run the revised-node and carrier lanes. Use the exact
+release source and frozen CTS checkout, following the
 [repository setup guide](https://github.com/AltoPelago/aeon/tree/cb0127d96462308acc38eb73140bee67f64ad8c7#repository-layout-and-development).
 Set `AEONITE_CTS_ROOT` to the absolute `cts` directory of that checkout when
 it is outside the default family layout.
