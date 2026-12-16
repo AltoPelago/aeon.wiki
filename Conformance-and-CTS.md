@@ -26,19 +26,30 @@ Not all suites are required for all implementations. Canonical and annotation su
 
 ## Current Implementation Status
 
-AEON `0.18.1` is published for TypeScript, Rust and native Python.
-Qualification refers to the exact implementation and immutable snapshot.
-The release selects the [frozen experimental revised-node snapshots](https://github.com/aeonite-org/aeonite-cts/tree/62f077d40f4658b1870e2bec3b1bdc078d9bc829/cts)
-against the [frozen specification revision](https://github.com/aeonite-org/aeonite-specs/tree/7fd63f608aaa5925af21a49e5285ddc29f6910e6).
-See the [release claims manifest](https://github.com/AltoPelago/aeon/blob/c3c741145d4dc8df338f0150cc45b54ca24a4f44/conformance/cts-claims.json)
-for the lanes and commands recorded for each implementation. TypeScript Film
-qualification covers reading. The pure-Python source runner is distinct from
-the native PyPI wheel.
+AEON `0.19.0` is published for TypeScript, Rust and native Python.
+The stable artifacts were qualified against the pinned
+[Core 0.7](https://github.com/aeonite-org/aeonite-cts/blob/9be97779da31eea9d5c7263f25de9f1671d75e95/cts/core/v1/core-cts.v1.snapshot-0.7.json)
+and [AES projection 0.7](https://github.com/aeonite-org/aeonite-cts/blob/9be97779da31eea9d5c7263f25de9f1671d75e95/cts/aes/v1/aes-cts.v1.snapshot-0.7.json) manifests.
 
-## Running CTS
+| Runtime tested | Core 0.7 | AES projection 0.7 |
+| --- | ---: | ---: |
+| TypeScript CLI from npm | 725/725 | 104/104 |
+| Rust CLI backed by crates.io dependencies | 725/725 | 104/104 |
+| WASM from npm | 725/725 | |
+| Native PyPI wheels on macOS arm64, CPython 3.12–3.14 | 725/725 per wheel | |
+
+The WASM Core runner selected 725 cases and reported 114 manifest exclusions.
+Blank cells indicate lanes outside this release verification. See the
+[header migration guide](https://github.com/AltoPelago/aeon/blob/0e27a4ccf1d3373a6626d2e707ab7208649b0597/docs/migration-0.19.0.md)
+and the [release claims manifest](https://github.com/AltoPelago/aeon/blob/cb0127d96462308acc38eb73140bee67f64ad8c7/conformance/cts-claims.json)
+for the implementation-specific lanes and pins. TypeScript Film qualification
+covers reading. The pure-Python source runner and native PyPI wheel have
+separate qualification results.
+
+## Running the Revised-Node and Carrier Lanes
 
 Use the exact release source and frozen CTS checkout, following the
-[repository setup guide](https://github.com/AltoPelago/aeon/tree/c3c741145d4dc8df338f0150cc45b54ca24a4f44#repository-layout-and-development).
+[repository setup guide](https://github.com/AltoPelago/aeon/tree/cb0127d96462308acc38eb73140bee67f64ad8c7#repository-layout-and-development).
 Set `AEONITE_CTS_ROOT` to the absolute `cts` directory of that checkout when
 it is outside the default family layout.
 
@@ -82,7 +93,7 @@ python3 tools/run_cts.py node-model-canonical
 python3 tools/run_cts.py node-model-sansa
 ```
 
-The [release claims manifest](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/conformance/cts-claims.json) also lists the Python carrier tests.
+The [release claims manifest](https://github.com/AltoPelago/aeon/blob/cb0127d96462308acc38eb73140bee67f64ad8c7/conformance/cts-claims.json) also lists the Python carrier tests.
 Package, language and CTS snapshot versions are independent. Historical
 snapshots retain their published inputs and expectations.
 

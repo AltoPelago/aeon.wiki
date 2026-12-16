@@ -69,6 +69,33 @@ $.["a.b"]
 - `$.a.b` means member `a`, then member `b`
 - `$.["a.b"]` means one key literally named `a.b`
 
+## Header Address Space
+
+From AEON 0.19.0, native header paths start at `$.<"aeon">`. Shorthand
+and structured headers assign the same paths. Descendants use ordinary member,
+index and attribute segments.
+
+| Authored binding | Native address |
+| --- | --- |
+| `aeon:version = 2` or `aeon:header = { version = 2 }` | `$.<"aeon">.version` |
+| `"aeon:version" = 4` | `$.["aeon:version"]` |
+| `aeon = { version = 6 }` | `$.aeon.version` |
+
+Clone and pointer references occur in the body and target earlier body
+bindings. The spellings `~aeon.version`, `~["aeon:header"].version`, and
+`~["aeon:version"]` each require their own body binding. A missing body
+binding reports `MISSING_REFERENCE_TARGET` even when the corresponding
+header field exists. A later body target reports `FORWARD_REFERENCE`.
+References authored inside the header also report `MISSING_REFERENCE_TARGET`.
+An explicit namespace transition such as `~<"aeon">.version` is invalid
+reference syntax. SANSA can carry the native header address as a value for
+a consumer. A consumer that requires a header field checks it directly.
+
+The AES document projection carries the header field as
+`header=$.["aeon:version"]` and the corresponding body key as
+`path=$.["aeon:version"]`. The AES body projection includes only the
+body record. [0.19.0 migration guide](https://github.com/AltoPelago/aeon/blob/0e27a4ccf1d3373a6626d2e707ab7208649b0597/docs/migration-0.19.0.md)
+
 ## Attribute Address Space
 
 Attributes live in a separate namespace from ordinary data members.

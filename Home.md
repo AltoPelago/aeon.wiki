@@ -35,18 +35,22 @@ New to AEON? Read these in order:
 
 ## Published Packages
 
-The AEON `0.18.1` release is published for TypeScript, Rust and
+The AEON `0.19.0` release is published for TypeScript, Rust and
 native Python. AEON remains on the v1 language line.
 
 ```bash
-npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.1
-cargo add 'altopelago-aeon@=0.18.1'
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.19.0
+cargo add 'altopelago-aeon@=0.19.0'
 # In a non-free-threaded CPython 3.12–3.14 virtual environment:
-python -m pip install 'altopelago-aeon==0.18.1'
+python -m pip install 'altopelago-aeon==0.19.0'
 ```
 
-See [Quick Start](./Quick-Start) for runnable examples. Upgrade readers of
-shared streams and stores before writers emit empty quoted node tags. See the
+See [Quick Start](./Quick-Start) for runnable examples. In 0.19.0, the header
+has its own address space and source references stay within the body.
+[0.19.0 migration guide](https://github.com/AltoPelago/aeon/blob/0e27a4ccf1d3373a6626d2e707ab7208649b0597/docs/migration-0.19.0.md)
+
+Upgrade readers of shared streams and stores before writers emit empty quoted
+node tags. See the
 [0.18.1 migration guide](https://github.com/AltoPelago/aeon/blob/c3c741145d4dc8df338f0150cc45b54ca24a4f44/docs/migration-0.18.1.md) for empty tags and opt-in newline advisories. The
 [0.18.0 migration guide](https://github.com/AltoPelago/aeon/blob/34b1464bd16ce48b8e71c6df8ac2bf2f2f46f63d/docs/migration-0.18.0.md) covers intrinsic node tags, direct
 child paths, changes to portable records, and the independently versioned
@@ -120,8 +124,8 @@ specification and CTS surfaces this implementation follows.
 ## Current Baseline
 
 - **Language/spec line:** AEON v1
-- **CTS line:** v1
-- **Published stable release:** 0.18.1
+- **CTS line:** v1. See [Core and AES projection snapshot 0.7 results](./Conformance-and-CTS#current-implementation-status).
+- **Published stable release:** 0.19.0
 - **Wiki role:** explanatory guide; the spec and CTS repositories remain the authority for normative behavior
 
 ## Links
@@ -131,4 +135,4 @@ specification and CTS surfaces this implementation follows.
 - **Public Wiki:** [AltoPelago/aeon/wiki](https://github.com/AltoPelago/aeon/wiki)
 - **Specifications:** [aeonite-org/aeonite-specs](https://github.com/aeonite-org/aeonite-specs)
 - **Conformance Tests:** [aeonite-org/aeonite-cts](https://github.com/aeonite-org/aeonite-cts)
-- **Implementations:** 0.18.1 in [TypeScript](https://github.com/AltoPelago/aeon), [Rust](https://github.com/AltoPelago/aeon), and [Python](https://github.com/AltoPelago/aeon)
+- **Implementations:** 0.19.0 in [TypeScript](https://github.com/AltoPelago/aeon/tree/typescript/v0.19.0), [Rust](https://github.com/AltoPelago/aeon/tree/rust/v0.19.0), and [Python](https://github.com/AltoPelago/aeon/tree/python/v0.19.0)

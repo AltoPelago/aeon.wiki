@@ -164,7 +164,13 @@ copy = ~contact.name
 pointer = ~>contact
 ```
 
-References share constrained SANSA structural-path parsing and must target an already-bound exact structural location. Identity/property/recursive selectors, wildcards, filters and patterns are not admitted as references, even when one happens to match only one binding. See [Addressing and References](./Addressing-and-References).
+References share constrained SANSA structural-path parsing and target an
+earlier exact body location. The reference grammar excludes identity, property
+and recursive selectors, wildcards, filters and patterns even when they match
+one binding. A SANSA value can carry a native header address
+such as `$.<"aeon">.version`. A consumer decides which address spaces its
+resolver exposes. See [Addressing and References](./Addressing-and-References#header-address-space)
+for header isolation and the full reference rules.
 
 ## Practical Examples
 

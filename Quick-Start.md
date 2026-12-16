@@ -1,6 +1,6 @@
 # Quick Start
 
-Pick a language, install the published 0.18.1 library, and parse your first AEON
+Pick a language, install the published 0.19.0 library, and parse your first AEON
 document. The language remains AEON v1.
 
 ## The AEON Document
@@ -20,7 +20,7 @@ greeting:string = "Hello, World from AEON!"
 ### Install
 
 ```bash
-npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.18.1 @altopelago/aeon-core@0.18.1 @altopelago/aeos-core@0.18.1
+npm install --ignore-scripts --save-exact @altopelago/aeon-runtime@0.19.0 @altopelago/aeon-core@0.19.0 @altopelago/aeos-core@0.19.0
 ```
 
 ### Parse
@@ -94,7 +94,7 @@ Add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-altopelago-aeon = "=0.18.1"
+altopelago-aeon = "=0.19.0"
 serde = { version = "1.0", features = ["derive"] }
 ```
 
@@ -125,7 +125,7 @@ Use non-free-threaded CPython 3.12, 3.13 or 3.14 in a virtual environment:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install altopelago-aeon==0.18.1
+python -m pip install altopelago-aeon==0.19.0
 ```
 
 This installs the native Rust-backed package from PyPI. It does not silently
@@ -171,6 +171,18 @@ Pytonic views are immutable and support SANSA Query. Experimental mutation
 planning and target validation are separate from schema approval; mutation
 apply is not exposed. Strict JSON loading rejects symbols rather than silently
 turning them into ordinary strings.
+
+## Upgrading to 0.19.0
+
+Native header paths start at `$.<"aeon">`. For a legacy clone that read
+a header field, write the value explicitly or bind it earlier in the body
+and clone that binding. To preserve pointer semantics, point to an earlier
+body binding. Expand references inside the header into explicit header values.
+If an application requires a header field, check it in the consumer's
+admission rules.
+
+[Addressing and References](./Addressing-and-References#header-address-space) ·
+[0.19.0 migration guide](https://github.com/AltoPelago/aeon/blob/0e27a4ccf1d3373a6626d2e707ab7208649b0597/docs/migration-0.19.0.md)
 
 ## Upgrading to 0.18.1
 

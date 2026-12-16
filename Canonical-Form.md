@@ -60,7 +60,10 @@ aeon:header = {
 }
 ```
 
-The header comes first.
+The header comes first. In AEON 0.19.0, reference-safe ordering uses only
+body bindings for source references. The native header address space and
+the portable projection are described in
+[Addressing and References](./Addressing-and-References#header-address-space).
 
 ## Ordering
 
